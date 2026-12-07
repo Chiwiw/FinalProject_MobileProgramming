@@ -30,17 +30,67 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
-import com.antrianlive.app.ai.CrowdForecaster
+import androidx.compose.material.icons.filled.AutoAwesome
+import com.antrianlive.app.ai.ForestForecaster
+import com.antrianlive.app.domain.BestTime
+import com.antrianlive.app.domain.CrowdLevel
+import com.antrianlive.app.domain.ModelInfo
 import com.antrianlive.app.domain.Place
 import com.antrianlive.app.ui.components.CrowdBadge
 import com.antrianlive.app.ui.components.CrowdGauge
 import com.antrianlive.app.ui.components.EmptyState
 import com.antrianlive.app.ui.components.ForecastChart
 import com.antrianlive.app.ui.theme.color
-import java.time.LocalTime
+import kotlin.math.roundToInt
+
+/** Penjelasan singkat asal prediksi, supaya AI-nya bisa dijelaskan (bukan kotak hitam). */
+private fun forecastFootnote(place: Place, info: ModelInfo, currentHour: Int): String {
+    if (!place.forecastByModel) return "Perkiraan dari profil contoh (model belum dimuat)."
+    val parts = mutableListOf("${info.name}: pola jam, hari & jenis tempat")
+    if (ForestForecaster.usesLiveScore(place, currentHour)) parts += "disesuaikan dengan skor terkini"
+    val mae = info.mae
+    val base = info.baselineMae
+    if (mae != null && base != null) parts += "rata-rata meleset ±${mae.roundToInt()} poin (cara lama ±${base.roundToInt()})"
+    if (info.dataSource != "real") parts += "dilatih dengan data dummy"
+    return parts.joinToString(" · ")
+}
 
 @Composable
-fun PlaceDetailScreen(place: Place?, onBack: () -> Unit, onContribute: () -> Unit, modifier: Modifier = Modifier) {
+private fun BestTimeCard(best: BestTime) {
+    val (label, headline, detail) = when (best) {
+        is BestTime.ClosedToday -> Triple("Waktu terbaik berkunjung", "Sudah tutup hari ini", "Coba lagi besok saat jam buka.")
+        is BestTime.At -> {
+            val level = CrowdLevel.fromScore(best.point.score)
+            val hours = "%02d.00–%02d.00".format(best.point.hour, best.point.hour + 1)
+            if (best.isNow) Triple("Waktu terbaik berkunjung", "Sekarang!", "Jam ini diprediksi paling sepi sampai tutup ($hours).")
+            else Triple("Waktu terbaik berkunjung", hours, "Diprediksi ${level.label.lowercase()} (skor ${best.point.score}).")
+        }
+    }
+    Card(
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Icons.Filled.Schedule, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
+            Column {
+                Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                Text(headline, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
+            }
+        }
+    }
+}
+
+@Composable
+fun PlaceDetailScreen(
+    place: Place?,
+    currentHour: Int,
+    bestTime: BestTime?,
+    forecastInfo: ModelInfo,
+    onBack: () -> Unit,
+    onContribute: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     if (place == null) {
         Column(modifier.fillMaxSize().statusBarsPadding()) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali") }
@@ -48,8 +98,7 @@ fun PlaceDetailScreen(place: Place?, onBack: () -> Unit, onContribute: () -> Uni
         }
         return
     }
-    val now = LocalTime.now().hour
-    val best = CrowdForecaster.bestHour(place, now)
+    val now = currentHour
 
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Box(
@@ -91,28 +140,30 @@ fun PlaceDetailScreen(place: Place?, onBack: () -> Unit, onContribute: () -> Uni
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Prediksi hari ini", style = MaterialTheme.typography.titleMedium)
-                    ForecastChart(place.forecast, currentHour = now)
-                }
-            }
-            if (best != null) {
-                Card(
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-                ) {
-                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Icon(Icons.Filled.Schedule, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
-                        Column {
-                            Text("Waktu terbaik berkunjung", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
-                            Text(
-                                "%02d.00–%02d.00".format(best.hour, best.hour + 1),
-                                style = MaterialTheme.typography.titleLarge,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                            )
-                        }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text(
+                            if (place.forecastByModel) "Prediksi AI hari ini" else "Perkiraan hari ini",
+                            style = MaterialTheme.typography.titleMedium,
+                        )
                     }
+                    if (place.forecast.isEmpty()) {
+                        Text(
+                            "Belum ada prediksi untuk tempat ini.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } else {
+                        ForecastChart(place.forecast, currentHour = now)
+                    }
+                    Text(
+                        forecastFootnote(place, forecastInfo, now),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
+            if (bestTime != null) BestTimeCard(bestTime)
             Button(onClick = onContribute, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                 Icon(Icons.Filled.Sensors, contentDescription = null)
                 Spacer(Modifier.padding(start = 8.dp))

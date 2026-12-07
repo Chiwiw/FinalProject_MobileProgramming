@@ -47,6 +47,8 @@ data class Place(
     val contributors: Int,
     val updatedMinutesAgo: Int,
     val forecast: List<ForecastPoint>,
+    /** true jika [forecast] berasal dari model AI (M3), false jika masih profil contoh. */
+    val forecastByModel: Boolean = false,
 ) {
     val level: CrowdLevel get() = CrowdLevel.fromScore(score)
 }

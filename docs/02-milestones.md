@@ -32,10 +32,10 @@ Centang `[x]` saat selesai. **Fokus penilaian: cara AI dipakai dan hasil akhir a
 **Selesai jika:** prediksi tampil live di HP, ada angka akurasi dan confusion matrix untuk slide.
 
 ## M3 — AI 2: prediksi per jam + waktu terbaik (Hari 3)
-- [ ] Dataset per jam: data rekaman + data sintetis berbasis profil (disebut jujur di slide)
-- [ ] Latih model prediksi (fitur: jam, hari, akhir pekan, kategori tempat, skor terkini), laporkan MAE vs baseline (rata-rata profil jam)
-- [ ] Ekspor ke `assets/`, ganti isi `ai/CrowdForecaster.kt`
-- [ ] Grafik detail dan "waktu terbaik berkunjung" berasal dari model
+- [x] Dataset per jam: data rekaman + data sintetis berbasis profil (disebut jujur di slide) *(sementara sintetis saja: `ml/data/hourly/synthetic_hourly.csv`, 70 hari)*
+- [x] Latih model prediksi (fitur: jam, hari, akhir pekan, kategori tempat, skor terkini), laporkan MAE vs baseline (rata-rata profil jam)
+- [x] Ekspor ke `assets/`, ganti isi `ai/CrowdForecaster.kt`
+- [x] Grafik detail dan "waktu terbaik berkunjung" berasal dari model
 **Selesai jika:** grafik detail berasal dari model, ada angka error dibanding baseline.
 
 ## M4 — AI 3: asisten Gemini (Hari 4)

@@ -8,7 +8,7 @@ import com.antrianlive.app.AntrianLiveApp
 
 object AppViewModelProvider {
     val Factory = viewModelFactory {
-        initializer { PlacesViewModel(antrianApp().container.placeRepository) }
+        initializer { antrianApp().container.let { PlacesViewModel(it.placeRepository, it.crowdForecaster) } }
         initializer { ContributeViewModel(antrianApp().container) }
         initializer { AssistantViewModel(antrianApp().container) }
     }

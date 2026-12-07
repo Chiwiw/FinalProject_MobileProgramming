@@ -55,6 +55,7 @@ fun AntrianLiveRoot() {
 
     val places by placesVm.places.collectAsStateWithLifecycle()
     val allPlaces by placesVm.allPlaces.collectAsStateWithLifecycle()
+    val currentHour by placesVm.currentHour.collectAsStateWithLifecycle()
     val query by placesVm.query.collectAsStateWithLifecycle()
     val category by placesVm.selectedCategory.collectAsStateWithLifecycle()
 
@@ -102,8 +103,12 @@ fun AntrianLiveRoot() {
             }
             composable(DETAIL_ROUTE, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->
                 val id = entry.arguments?.getString("id")
+                val place = allPlaces.firstOrNull { it.id == id }
                 PlaceDetailScreen(
-                    place = allPlaces.firstOrNull { it.id == id },
+                    place = place,
+                    currentHour = currentHour,
+                    bestTime = place?.let { placesVm.bestTime(it, currentHour) },
+                    forecastInfo = placesVm.forecastInfo,
                     onBack = { nav.popBackStack() },
                     onContribute = { nav.navigate(Tab.CONTRIBUTE.route) },
                 )

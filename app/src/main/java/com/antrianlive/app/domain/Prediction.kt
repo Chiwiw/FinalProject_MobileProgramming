@@ -25,4 +25,7 @@ data class ModelInfo(
     val baselineAccuracy: Float? = null,
     val testWindows: Int? = null,
     val trainedAt: String? = null,
+    /** Galat rata-rata model prediksi per jam (skala skor 0..100) dan pembandingnya. */
+    val mae: Float? = null,
+    val baselineMae: Float? = null,
 )

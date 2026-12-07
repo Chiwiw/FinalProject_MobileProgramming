@@ -5,6 +5,8 @@ import android.content.Context
 import com.antrianlive.app.ai.AssistantClient
 import com.antrianlive.app.ai.CrowdClassifier
 import com.antrianlive.app.ai.CrowdClassifierLoader
+import com.antrianlive.app.ai.CrowdForecaster
+import com.antrianlive.app.ai.CrowdForecasterLoader
 import com.antrianlive.app.ai.RuleBasedAssistant
 import com.antrianlive.app.data.FakePlaceRepository
 import com.antrianlive.app.data.PlaceRepository
@@ -51,6 +53,9 @@ class AppContainer(context: Context) {
 
     /** AI 1 (M2): model klasifikasi keramaian dari assets, dengan cadangan aturan jika gagal dimuat. */
     val crowdClassifier: CrowdClassifier by lazy { CrowdClassifierLoader.load(appContext) }
+
+    /** AI 2 (M3): prediksi per jam (Random Forest + koreksi skor terkini), cadangan profil contoh. */
+    val crowdForecaster: CrowdForecaster by lazy { CrowdForecasterLoader.load(appContext) }
 
     /** Dataset latih berlabel (M1), sumber data model AI di M2. */
     val trainingStore = TrainingDataStore(File(appContext.filesDir, "training"))

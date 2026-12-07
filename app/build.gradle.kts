@@ -40,6 +40,7 @@ android {
 }
 
 dependencies {
+    testImplementation(libs.junit) // hanya untuk unit test logika AI (tidak ikut ke APK)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)

@@ -8,7 +8,9 @@ Model dilatih di laptop (Python), diekspor ke JSON, lalu dijalankan di HP dengan
 | `common.py` | Aturan bersama: filter anomali, baseline aturan, transformasi fitur. **Cermin** dari `AnomalyFilter.kt`, `CrowdScoring.kt`, `CrowdClassifier.kt` |
 | `generate_synthetic.py` | Membuat data DUMMY dengan skema CSV yang sama dengan perekam di aplikasi |
 | `train_classifier.py` | Melatih + mengevaluasi model, mengekspor `app/src/main/assets/crowd_classifier.json` dan laporan |
-| `data/` | Dataset. `synthetic_*.csv` = dummy; CSV lain = data asli dari tombol "Bagikan CSV" |
+| `generate_hourly.py` | (M3) Data DUMMY skor keramaian per jam: 70 hari × 5 tempat × jam 07–21 |
+| `train_forecaster.py` | (M3) Random Forest + koreksi skor terkini, uji di 2 minggu terakhir, ekspor `assets/crowd_forecaster.json` |
+| `data/` | Dataset klasifikasi. `data/hourly/` = dataset prediksi per jam. `synthetic_*.csv` = dummy; CSV lain = data asli dari tombol "Bagikan CSV" |
 | `reports/` | `classifier_report.md` + `confusion_matrix.png` (bahan slide) |
 
 ## Cara pakai
@@ -16,6 +18,8 @@ Model dilatih di laptop (Python), diekspor ke JSON, lalu dijalankan di HP dengan
 pip install -r ml/requirements.txt
 python ml/generate_synthetic.py        # data dummy (sementara)
 python ml/train_classifier.py          # latih -> assets/crowd_classifier.json + laporan
+python ml/generate_hourly.py           # (M3) data dummy per jam
+python ml/train_forecaster.py          # (M3) latih -> assets/crowd_forecaster.json + laporan
 ./gradlew installDebug                 # model baru ikut terpasang
 ```
 
