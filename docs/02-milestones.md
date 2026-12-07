@@ -46,12 +46,12 @@ Centang `[x]` saat selesai. **Fokus penilaian: cara AI dipakai dan hasil akhir a
 **Selesai jika:** asisten menjawab dari data aplikasi dan tetap jalan saat offline.
 
 ## M5 — Hasil akhir aplikasi (Hari 5)
-- [ ] AI terlihat di UI: keyakinan model, alasan singkat (fitur dominan), jumlah sampel ditolak, label "Prediksi AI"
-- [ ] Ganti `SeedData` dengan nama dan koordinat tempat asli yang dipakai demo
-- [ ] Peta → Detail → Kontribusi → Asisten mulus; kamera peta animasi ke tempat terpilih
-- [ ] Loading / Empty / Error / Izin ditolak di semua layar
-- [ ] Light dan dark mode dicek, teks konsisten Bahasa Indonesia
-- [ ] Ikon aplikasi (adaptive) + splash
+- [x] AI terlihat di UI: keyakinan model, alasan singkat (fitur dominan), jumlah sampel ditolak, label "Prediksi AI"
+- [x] Ganti `SeedData` dengan nama dan koordinat tempat asli yang dipakai demo
+- [x] Peta → Detail → Kontribusi → Asisten mulus; kamera peta animasi ke tempat terpilih
+- [x] Loading / Empty / Error / Izin ditolak di semua layar
+- [x] Light dan dark mode dicek, teks konsisten Bahasa Indonesia
+- [x] Ikon aplikasi (adaptive) + splash
 **Selesai jika:** alur demo mulus dan tidak ada layar yang terlihat "belum jadi".
 
 ## M6 — Demo dan presentasi (Hari 6)

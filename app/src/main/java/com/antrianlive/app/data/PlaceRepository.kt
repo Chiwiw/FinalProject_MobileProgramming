@@ -14,9 +14,12 @@ interface PlaceRepository {
     suspend fun submitSample(sample: CrowdSample)
 }
 
-/** Data palsu di memori supaya UI bisa dikembangkan sebelum Firebase siap (M5). */
-class FakePlaceRepository : PlaceRepository {
-    private val _places = MutableStateFlow(SeedData.places)
+/**
+ * Data di memori untuk demo (M7: diganti Firestore). [seed] sudah berisi skor awal yang masuk akal
+ * untuk jam saat aplikasi dibuka (lihat AppContainer).
+ */
+class FakePlaceRepository(seed: List<Place> = SeedData.places) : PlaceRepository {
+    private val _places = MutableStateFlow(seed)
     override val places: StateFlow<List<Place>> = _places.asStateFlow()
 
     override suspend fun submitSample(sample: CrowdSample) {
@@ -24,13 +27,19 @@ class FakePlaceRepository : PlaceRepository {
         _places.update { list ->
             list.map { p ->
                 if (p.id == sample.placeId) {
+                    // Sampel baru diberi bobot lebih besar bila data lama sudah basi.
+                    val w = if (p.updatedMinutesAgo > STALE_MINUTES) 0.8f else 0.5f
                     p.copy(
-                        score = (p.score * 0.6f + s * 0.4f).roundToInt(),
+                        score = (p.score * (1 - w) + s * w).roundToInt().coerceIn(0, 100),
                         contributors = p.contributors + 1,
                         updatedMinutesAgo = 0,
                     )
                 } else p
             }
         }
+    }
+
+    private companion object {
+        const val STALE_MINUTES = 30
     }
 }

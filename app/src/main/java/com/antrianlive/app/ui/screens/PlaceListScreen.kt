@@ -27,6 +27,7 @@ import com.antrianlive.app.ui.components.PlaceCard
 @Composable
 fun PlaceListScreen(
     places: List<Place>,
+    currentHour: Int,
     query: String,
     onQueryChange: (String) -> Unit,
     selectedCategory: PlaceCategory?,
@@ -43,7 +44,7 @@ fun PlaceListScreen(
             Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Tempat", style = MaterialTheme.typography.headlineLarge)
                 Text(
-                    "Diurutkan dari yang paling sepi",
+                    "Yang buka di atas, diurutkan dari yang paling sepi",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -67,7 +68,7 @@ fun PlaceListScreen(
             }
         } else {
             items(places, key = { it.id }) { p ->
-                PlaceCard(p, onClick = { onPlaceClick(p.id) }, modifier = Modifier.padding(horizontal = 16.dp))
+                PlaceCard(p, currentHour, onClick = { onPlaceClick(p.id) }, modifier = Modifier.padding(horizontal = 16.dp))
             }
         }
     }

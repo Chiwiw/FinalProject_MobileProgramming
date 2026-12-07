@@ -15,6 +15,9 @@ interface CrowdForecaster {
     val info: ModelInfo
     /** Tempat yang sama dengan [Place.forecast] diisi prediksi hari ini. */
     fun applyTo(place: Place, now: LocalDateTime): Place
+
+    /** Pola umum skor tempat ini pada jam [now] (tanpa koreksi skor terkini); null jika tidak tahu. */
+    fun baseScore(place: Place, now: LocalDateTime): Int?
 }
 
 /** Satu pohon regresi hasil ekspor scikit-learn (array node). */
@@ -59,6 +62,10 @@ class ForestForecaster(
 
     fun predictRaw(x: DoubleArray): Double = trees.sumOf { it.predict(x) } / trees.size
 
+    override fun baseScore(place: Place, now: LocalDateTime): Int? =
+        if (now.hour in hours) predictRaw(featuresOf(now.hour, now.dayOfWeek.value, place.category)).roundToInt().coerceIn(0, 100)
+        else null
+
     override fun applyTo(place: Place, now: LocalDateTime): Place {
         val dow = now.dayOfWeek.value
         val nowHour = now.hour
@@ -95,4 +102,5 @@ class ForestForecaster(
 class ProfileForecaster : CrowdForecaster {
     override val info = ModelInfo(source = PredictionSource.RULES, name = "Profil contoh")
     override fun applyTo(place: Place, now: LocalDateTime): Place = place
+    override fun baseScore(place: Place, now: LocalDateTime): Int? = place.forecast.firstOrNull { it.hour == now.hour }?.score
 }

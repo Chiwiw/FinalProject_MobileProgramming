@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pin lokasi dengan tiga batang tingkat keramaian (sepi / sedang / ramai). Area aman 66dp di tengah. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,25C41.3,25 31,35.3 31,48C31,64.5 54,84 54,84C54,84 77,64.5 77,48C77,35.3 66.7,25 54,25Z" />
+    <path
+        android:fillColor="@color/ic_launcher_background"
+        android:pathData="M42,50h6v8h-6zM51,45h6v13h-6zM60,39h6v19h-6z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M45,40m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+</vector>

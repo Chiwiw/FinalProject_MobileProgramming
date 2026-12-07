@@ -11,7 +11,8 @@ import kotlin.math.roundToInt
  * Tempat demo di kampus ITS Sukolilo. Koordinat dari OpenStreetMap (Nominatim).
  * Parkir Motor Teknik Elektro belum bernama di OSM: titiknya di sisi kiri (barat) Jalan Teknik Industri,
  * tepat setelah belok kiri dari Jalan Teknik Mesin (belokan sesudah arah Tower 2 / Titik Nol ITS).
- * Skor, kontributor, dan profil jam di bawah masih data contoh (bukan hasil pengukuran).
+ * Skor & kontributor di bawah hanya cadangan: saat app jalan, skor awal diambil dari model prediksi (AppContainer).
+ * Profil jam di bawah dipakai hanya jika model prediksi gagal dimuat.
  */
 object SeedData {
     /** Profil keramaian per jam (07..21) dari beberapa puncak (jam, skor). */

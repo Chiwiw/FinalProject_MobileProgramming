@@ -49,6 +49,10 @@ data class Place(
     val forecast: List<ForecastPoint>,
     /** true jika [forecast] berasal dari model AI (M3), false jika masih profil contoh. */
     val forecastByModel: Boolean = false,
+    /** Diisi saat ditampilkan (bergantung jam sekarang): sedang buka? */
+    val isOpen: Boolean = true,
+    /** Jam paling sepi dari sekarang s.d. tutup menurut prediksi AI; null jika sudah tutup / belum ada prediksi. */
+    val bestHour: Int? = null,
 ) {
     val level: CrowdLevel get() = CrowdLevel.fromScore(score)
 }

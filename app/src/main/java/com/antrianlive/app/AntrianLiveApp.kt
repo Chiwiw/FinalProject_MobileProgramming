@@ -12,6 +12,8 @@ import com.antrianlive.app.ai.CrowdForecasterLoader
 import com.antrianlive.app.ai.RuleBasedAssistant
 import com.antrianlive.app.data.FakePlaceRepository
 import com.antrianlive.app.data.PlaceRepository
+import com.antrianlive.app.data.SeedData
+import java.time.LocalDateTime
 import com.antrianlive.app.data.TrainingDataStore
 import com.antrianlive.app.sensor.LocationTracker
 import com.antrianlive.app.sensor.MotionActivityDetector
@@ -27,6 +29,8 @@ class AntrianLiveApp : Application() {
         super.onCreate()
         configureOsmdroid()
         container = AppContainer(this)
+        // Muat kedua model AI di background sejak awal (lazy + synchronized: layar yang butuh lebih dulu cukup menunggu).
+        Thread({ container.crowdForecaster; container.crowdClassifier }, "ai-preload").start()
     }
 
     /**
@@ -46,8 +50,17 @@ class AntrianLiveApp : Application() {
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
 
-    // M5: ganti dengan FirestorePlaceRepository
-    val placeRepository: PlaceRepository = FakePlaceRepository()
+    /**
+     * Data demo di memori (M7: FirestorePlaceRepository). Skor awal = pola model prediksi untuk jam saat app dibuka
+     * + sedikit variasi per tempat, sebagai pengganti kontribusi pengguna lain. Kontribusi asli langsung menimpanya.
+     */
+    val placeRepository: PlaceRepository by lazy { FakePlaceRepository(demoSeed(LocalDateTime.now())) }
+
+    private fun demoSeed(now: LocalDateTime) = SeedData.places.map { p ->
+        val base = crowdForecaster.baseScore(p, now) ?: return@map p
+        val jitter = Math.floorMod(p.id.hashCode() + now.hour, 17) - 8
+        p.copy(score = (base + jitter).coerceIn(0, 100))
+    }
 
     val locationTracker = LocationTracker(appContext)
     val motionDetector = MotionActivityDetector(appContext)
@@ -62,7 +75,6 @@ class AppContainer(context: Context) {
     /** Dataset latih berlabel (M1), sumber data model AI di M2. */
     val trainingStore = TrainingDataStore(File(appContext.filesDir, "training"))
 
-    // M6: ganti dengan GeminiAssistant
     /** AI 3 (M4): Gemini bila key ada, otomatis jatuh ke asisten aturan saat offline / error. */
     val geminiEnabled: Boolean = BuildConfig.GEMINI_API_KEY.isNotBlank()
     val assistant: AssistantClient = AssistantRouter(

@@ -20,7 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.antrianlive.app.domain.CrowdLevel
 import com.antrianlive.app.ui.theme.AntrianLiveTheme
@@ -28,8 +28,8 @@ import com.antrianlive.app.ui.theme.CrowdQuiet
 import com.antrianlive.app.ui.theme.color
 
 @Composable
-fun CrowdBadge(level: CrowdLevel, modifier: Modifier = Modifier) {
-    val c = level.color()
+fun CrowdBadge(level: CrowdLevel, modifier: Modifier = Modifier, closed: Boolean = false) {
+    val c = if (closed) CrowdLevel.UNKNOWN.color() else level.color()
     Row(
         modifier = modifier
             .clip(CircleShape)
@@ -39,7 +39,7 @@ fun CrowdBadge(level: CrowdLevel, modifier: Modifier = Modifier) {
     ) {
         Box(Modifier.size(8.dp).clip(CircleShape).background(c))
         Spacer(Modifier.width(6.dp))
-        Text(level.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
+        Text(if (closed) "Tutup" else level.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -54,8 +54,13 @@ fun LiveDot(modifier: Modifier = Modifier) {
     Box(modifier.size(8.dp).clip(CircleShape).background(CrowdQuiet.copy(alpha = alpha)))
 }
 
-@Preview(showBackground = true)
+@PreviewLightDark
 @Composable
 private fun CrowdBadgePreview() {
-    AntrianLiveTheme { Row { CrowdLevel.entries.forEach { CrowdBadge(it, Modifier.padding(4.dp)) } } }
+    AntrianLiveTheme {
+        Row {
+            CrowdLevel.entries.forEach { CrowdBadge(it, Modifier.padding(4.dp)) }
+            CrowdBadge(CrowdLevel.QUIET, Modifier.padding(4.dp), closed = true)
+        }
+    }
 }

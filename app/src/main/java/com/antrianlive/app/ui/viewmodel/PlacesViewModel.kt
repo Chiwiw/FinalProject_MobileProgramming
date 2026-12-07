@@ -40,17 +40,23 @@ class PlacesViewModel(
     }
 
     /** Semua tempat dengan prediksi per jam hari ini dari model AI (dipakai detail & kontribusi). */
-    val allPlaces: StateFlow<List<Place>> = combine(repo.places, now) { list, t ->
-        list.map { forecaster.applyTo(it, t) }
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, repo.places.value.map { forecaster.applyTo(it, clock()) })
+    val allPlaces: StateFlow<List<Place>> = combine(repo.places, now) { list, t -> list.map { enrich(it, t) } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, clock().let { t -> repo.places.value.map { enrich(it, t) } })
+
+    /** Prediksi per jam + status buka + jam terbaik, semuanya untuk waktu [t]. */
+    private fun enrich(place: Place, t: LocalDateTime): Place {
+        val p = forecaster.applyTo(place, t)
+        val best = BestTimeFinder.find(p.forecast, t.hour, p.openHours) as? BestTime.At
+        return p.copy(isOpen = BestTimeFinder.isOpen(p.openHours, t.hour), bestHour = best?.point?.hour)
+    }
 
     val currentHour: StateFlow<Int> = now.map { it.hour }
         .stateIn(viewModelScope, SharingStarted.Eagerly, clock().hour)
 
-    /** Hasil pencarian + filter, diurutkan dari yang paling sepi. */
+    /** Hasil pencarian + filter: yang buka dulu, lalu dari yang paling sepi. */
     val places: StateFlow<List<Place>> = combine(allPlaces, _query, _category) { list, q, cat ->
         list.filter { (cat == null || it.category == cat) && it.name.contains(q.trim(), ignoreCase = true) }
-            .sortedBy { it.score }
+            .sortedWith(compareBy({ !it.isOpen }, { it.score }))
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun bestTime(place: Place, nowHour: Int): BestTime = BestTimeFinder.find(place.forecast, nowHour, place.openHours)

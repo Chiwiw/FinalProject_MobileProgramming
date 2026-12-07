@@ -17,6 +17,9 @@ object BestTimeFinder {
         return if (first <= last) first..last else null
     }
 
+    /** Format jam tidak dikenali dianggap selalu buka. */
+    fun isOpen(openHours: String, hour: Int): Boolean = openRange(openHours)?.let { hour in it } ?: true
+
     fun find(forecast: List<ForecastPoint>, nowHour: Int, openHours: String): BestTime {
         val open = openRange(openHours)
         val candidates = forecast.filter { it.hour >= nowHour && (open == null || it.hour in open) }

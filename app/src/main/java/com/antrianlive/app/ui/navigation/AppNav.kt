@@ -86,6 +86,7 @@ fun AntrianLiveRoot() {
             composable(Tab.MAP.route) {
                 MapScreen(
                     places = places,
+                    currentHour = currentHour,
                     selectedCategory = category,
                     onCategorySelected = placesVm::setCategory,
                     onPlaceClick = { nav.navigate("detail/$it") },
@@ -94,6 +95,7 @@ fun AntrianLiveRoot() {
             composable(Tab.PLACES.route) {
                 PlaceListScreen(
                     places = places,
+                    currentHour = currentHour,
                     query = query,
                     onQueryChange = placesVm::setQuery,
                     selectedCategory = category,
@@ -110,12 +112,28 @@ fun AntrianLiveRoot() {
                     bestTime = place?.let { placesVm.bestTime(it, currentHour) },
                     forecastInfo = placesVm.forecastInfo,
                     onBack = { nav.popBackStack() },
-                    onContribute = { nav.navigate(Tab.CONTRIBUTE.route) },
+                    onContribute = {
+                        // Tempat langsung terpilih di layar Kontribusi (alur demo Peta -> Detail -> Kontribusi).
+                        contributeVm.selectManual(place)
+                        nav.navigate(Tab.CONTRIBUTE.route) {
+                            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                        }
+                    },
                 )
             }
             composable(Tab.CONTRIBUTE.route) { ContributeRoute(contributeVm, allPlaces) }
             composable(Tab.ASSISTANT.route) { AssistantScreen(assistantVm) }
-            composable(Tab.PROFILE.route) { ProfileScreen() }
+            composable(Tab.PROFILE.route) {
+                val cs by contributeVm.state.collectAsStateWithLifecycle()
+                ProfileScreen(
+                    contributions = cs.submittedCount,
+                    trainingRows = cs.totalRecorded,
+                    classifier = cs.modelInfo,
+                    forecaster = placesVm.forecastInfo,
+                    geminiEnabled = assistantVm.geminiEnabled,
+                )
+            }
         }
     }
 }

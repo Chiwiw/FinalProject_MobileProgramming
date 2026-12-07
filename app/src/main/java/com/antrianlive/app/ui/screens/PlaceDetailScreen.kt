@@ -99,11 +99,12 @@ fun PlaceDetailScreen(
         return
     }
     val now = currentHour
+    val shownLevel = if (place.isOpen) place.level else CrowdLevel.UNKNOWN
 
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Box(
             Modifier.fillMaxWidth().background(
-                Brush.verticalGradient(listOf(place.level.color().copy(alpha = 0.22f), MaterialTheme.colorScheme.background)),
+                Brush.verticalGradient(listOf(shownLevel.color().copy(alpha = 0.22f), MaterialTheme.colorScheme.background)),
             ),
         ) {
             Column(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
@@ -116,9 +117,9 @@ fun PlaceDetailScreen(
                 )
                 Spacer(Modifier.height(16.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                    CrowdGauge(place.score, place.level)
+                    CrowdGauge(place.score, shownLevel)
                     Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CrowdBadge(place.level)
+                        CrowdBadge(place.level, closed = !place.isOpen)
                         Text(
                             "${place.contributors} kontributor",
                             style = MaterialTheme.typography.labelMedium,
