@@ -20,7 +20,7 @@ class FakePlaceRepository : PlaceRepository {
     override val places: StateFlow<List<Place>> = _places.asStateFlow()
 
     override suspend fun submitSample(sample: CrowdSample) {
-        val s = CrowdScoring.scoreOf(sample)
+        val s = sample.score ?: CrowdScoring.scoreOf(sample)
         _places.update { list ->
             list.map { p ->
                 if (p.id == sample.placeId) {

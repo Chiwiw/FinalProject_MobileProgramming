@@ -22,12 +22,13 @@ Centang `[x]` saat selesai. **Fokus penilaian: cara AI dipakai dan hasil akhir a
 **Selesai jika:** CSV dari HP nyata bisa diambil, nilai sensor berubah wajar saat diam, berjalan, dan di tempat berisik.
 
 ## M2 — AI 1: klasifikasi keramaian + filter anomali (Hari 2–3)
-- [ ] Rekam data di 3–4 tempat dalam kondisi sepi/sedang/ramai (target ≥ 150 jendela berlabel)
-- [ ] Notebook/script Python (`ml/`): latih model kecil (pohon keputusan / regresi logistik), laporkan akurasi + confusion matrix, bandingkan dengan `CrowdScoring` (baseline aturan)
-- [ ] Ekspor model ke JSON di `app/src/main/assets/`, inferensi dengan Kotlin murni (tanpa dependency baru)
-- [ ] `CrowdClassifier` di `ai/`: keluarkan level + skor + keyakinan; `CrowdScoring` jadi fallback
-- [ ] **Filter anomali:** dB di luar 20–110, akurasi GPS > 50 m, lonjakan sesaat, pencilan terhadap sampel lain di tempat yang sama; sampel ditolak disertai alasan
-- [ ] Prediksi live tampil di layar Kontribusi
+- [ ] Rekam data di 3–4 tempat dalam kondisi sepi/sedang/ramai (target ≥ 150 jendela berlabel) *(ditunda; sementara data dummy `ml/data/synthetic_crowd.csv`, 1080 jendela)*
+- [x] Notebook/script Python (`ml/`): latih model kecil (pohon keputusan / regresi logistik), laporkan akurasi + confusion matrix, bandingkan dengan `CrowdScoring` (baseline aturan)
+- [x] Ekspor model ke JSON di `app/src/main/assets/`, inferensi dengan Kotlin murni (tanpa dependency baru)
+- [x] `CrowdClassifier` di `ai/`: keluarkan level + skor + keyakinan; `CrowdScoring` jadi fallback
+- [x] **Filter anomali:** dB di luar 20–110, akurasi GPS > 50 m, lonjakan sesaat, pencilan terhadap sampel lain di tempat yang sama; sampel ditolak disertai alasan
+- [x] Prediksi live tampil di layar Kontribusi
+- [ ] Latih ulang dengan data asli dan perbarui angka akurasi *(setelah user merekam)*
 **Selesai jika:** prediksi tampil live di HP, ada angka akurasi dan confusion matrix untuk slide.
 
 ## M3 — AI 2: prediksi per jam + waktu terbaik (Hari 3)

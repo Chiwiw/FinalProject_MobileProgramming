@@ -57,6 +57,8 @@ data class CrowdSample(
     val noiseDb: Float,
     val activity: ActivityState,
     val timestampMs: Long,
+    /** Skor dari model AI (M2). null = hitung dengan aturan CrowdScoring. */
+    val score: Int? = null,
 )
 
 /** Nilai terkini dari 3 sensor (GPS, accelerometer, mikrofon). */

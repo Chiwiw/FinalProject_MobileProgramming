@@ -3,6 +3,8 @@ package com.antrianlive.app
 import android.app.Application
 import android.content.Context
 import com.antrianlive.app.ai.AssistantClient
+import com.antrianlive.app.ai.CrowdClassifier
+import com.antrianlive.app.ai.CrowdClassifierLoader
 import com.antrianlive.app.ai.RuleBasedAssistant
 import com.antrianlive.app.data.FakePlaceRepository
 import com.antrianlive.app.data.PlaceRepository
@@ -46,6 +48,9 @@ class AppContainer(context: Context) {
     val locationTracker = LocationTracker(appContext)
     val motionDetector = MotionActivityDetector(appContext)
     val noiseMeter = NoiseLevelMeter()
+
+    /** AI 1 (M2): model klasifikasi keramaian dari assets, dengan cadangan aturan jika gagal dimuat. */
+    val crowdClassifier: CrowdClassifier by lazy { CrowdClassifierLoader.load(appContext) }
 
     /** Dataset latih berlabel (M1), sumber data model AI di M2. */
     val trainingStore = TrainingDataStore(File(appContext.filesDir, "training"))

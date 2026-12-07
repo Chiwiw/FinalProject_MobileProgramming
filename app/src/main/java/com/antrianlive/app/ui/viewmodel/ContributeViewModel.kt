@@ -4,7 +4,10 @@ import android.location.Location
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.antrianlive.app.AppContainer
+import com.antrianlive.app.ai.AnomalyFilter
 import com.antrianlive.app.domain.CrowdLevel
+import com.antrianlive.app.domain.CrowdPrediction
+import com.antrianlive.app.domain.ModelInfo
 import com.antrianlive.app.domain.CrowdSample
 import com.antrianlive.app.domain.FeatureExtractor
 import com.antrianlive.app.domain.MotionReading
@@ -37,9 +40,15 @@ data class ContributeUiState(
     val gpsError: String? = null,
     val motionError: String? = null,
     val micError: String? = null,
-    // Jendela fitur (input model AI di M2)
+    // Jendela fitur -> filter anomali -> model AI (M2)
     val windowProgress: Float = 0f,
     val lastWindow: WindowFeatures? = null,
+    val prediction: CrowdPrediction? = null,
+    /** Alasan penolakan jendela TERAKHIR; null jika jendela terakhir diterima. */
+    val lastRejection: List<String>? = null,
+    val acceptedWindows: Int = 0,
+    val rejectedWindows: Int = 0,
+    val modelInfo: ModelInfo? = null,
     // Perekam data latih
     val recordLabel: CrowdLevel? = null,
     val recording: Boolean = false,
@@ -63,8 +72,11 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
     private val dbBuffer = ArrayList<Float>()
     private val motionBuffer = ArrayList<MotionReading>()
 
+    private val anomalyFilter = AnomalyFilter()
+
     init {
         viewModelScope.launch { refreshCounts() }
+        _state.update { it.copy(modelInfo = c.crowdClassifier.info) }
     }
 
     /** Pemanggil harus memastikan izin lokasi + mikrofon sudah diberikan. */
@@ -78,6 +90,7 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
                 locationEnabled = c.locationTracker.isLocationEnabled(),
                 gpsError = null, motionError = null, micError = null,
                 windowProgress = 0f,
+                prediction = null, lastRejection = null, acceptedWindows = 0, rejectedWindows = 0,
             )
         }
         job = viewModelScope.launch {
@@ -172,9 +185,12 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
     fun submit() {
         val s = _state.value
         val target = s.target ?: return
-        val db = s.lastWindow?.dbMean ?: s.snapshot.noiseDb ?: return
+        val window = s.lastWindow ?: return
+        val prediction = s.prediction ?: return
         viewModelScope.launch {
-            c.placeRepository.submitSample(CrowdSample(target.id, db, s.snapshot.activity, System.currentTimeMillis()))
+            c.placeRepository.submitSample(
+                CrowdSample(target.id, window.dbMean, window.activity, System.currentTimeMillis(), score = prediction.score),
+            )
             _state.update { it.copy(submittedCount = it.submittedCount + 1) }
         }
     }
@@ -210,7 +226,9 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
             motionBuffer.clear()
             windowStart = now
             _state.update { it.copy(windowProgress = 0f, lastWindow = features ?: it.lastWindow) }
+            if (features != null) classify(features)
             val s = _state.value
+            // Perekam menyimpan SEMUA jendela (mentah); filter anomali yang sama diterapkan lagi saat melatih di Python.
             if (features != null && s.recording && s.recordLabel != null) {
                 c.trainingStore.append(s.recordLabel, s.target, features)
                 _state.update {
@@ -220,6 +238,19 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
                     )
                 }
             }
+        }
+    }
+
+    /** Filter anomali dulu; hanya jendela yang lolos yang diklasifikasi model AI. */
+    private fun classify(features: WindowFeatures) {
+        val reasons = anomalyFilter.evaluate(features, _state.value.target?.id)
+        if (reasons.isNotEmpty()) {
+            _state.update { it.copy(lastRejection = reasons, rejectedWindows = it.rejectedWindows + 1) }
+            return
+        }
+        val prediction = c.crowdClassifier.predict(features)
+        _state.update {
+            it.copy(prediction = prediction, lastRejection = null, acceptedWindows = it.acceptedWindows + 1)
         }
     }
 

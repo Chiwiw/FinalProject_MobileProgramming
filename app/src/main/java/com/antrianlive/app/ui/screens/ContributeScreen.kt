@@ -43,6 +43,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.antrianlive.app.domain.CrowdLevel
 import com.antrianlive.app.domain.Place
+import com.antrianlive.app.ui.components.AiPredictionCard
 import com.antrianlive.app.ui.components.NoiseLevelBar
 import com.antrianlive.app.ui.components.PermissionCard
 import com.antrianlive.app.ui.components.SensorTile
@@ -202,6 +203,16 @@ fun ContributeScreen(
             } else null,
         )
 
+        AiPredictionCard(
+            sensorsOn = state.sampling,
+            prediction = state.prediction,
+            lastRejection = state.lastRejection,
+            acceptedWindows = state.acceptedWindows,
+            rejectedWindows = state.rejectedWindows,
+            windowProgress = state.windowProgress,
+            modelInfo = state.modelInfo,
+        )
+
         TrainingRecorderCard(
             sensorsOn = state.sampling,
             selectedLabel = state.recordLabel,
@@ -246,10 +257,16 @@ fun ContributeScreen(
 
         Button(
             onClick = onSubmit,
-            enabled = state.sampling && state.target != null && state.snapshot.noiseDb != null,
+            enabled = state.sampling && state.target != null && state.prediction != null,
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         ) {
-            Text(state.target?.let { "Kirim data untuk ${it.name}" } ?: "Pilih tempat atau masuk area tempat")
+            Text(
+                when {
+                    state.target == null -> "Pilih tempat atau masuk area tempat"
+                    state.sampling && state.prediction == null -> "Menunggu prediksi AI…"
+                    else -> "Kirim data untuk ${state.target!!.name}"
+                },
+            )
         }
         if (state.submittedCount > 0) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
