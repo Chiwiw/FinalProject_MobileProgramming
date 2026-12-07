@@ -23,6 +23,13 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+
+        // Kunci Gemini dibaca dari local.properties (tidak di-commit). Kosong -> asisten mode offline.
+        buildConfigField("String", "GEMINI_API_KEY", "\"${localProps.getProperty("GEMINI_API_KEY", "").trim()}\"")
+        buildConfigField(
+            "String", "GEMINI_MODELS",
+            "\"${localProps.getProperty("GEMINI_MODELS", "gemini-flash-lite-latest,gemini-3.5-flash,gemini-3.6-flash,gemini-3.1-flash-lite,gemini-flash-latest").trim()}\"",
+        )
     }
 
     buildTypes {
@@ -36,7 +43,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 }
 
 dependencies {

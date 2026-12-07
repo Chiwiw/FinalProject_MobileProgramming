@@ -39,10 +39,10 @@ Centang `[x]` saat selesai. **Fokus penilaian: cara AI dipakai dan hasil akhir a
 **Selesai jika:** grafik detail berasal dari model, ada angka error dibanding baseline.
 
 ## M4 — AI 3: asisten Gemini (Hari 4)
-- [ ] `GeminiAssistant` mengimplementasi `AssistantClient`: konteks JSON ringkas berisi tempat, skor terkini, keyakinan model, dan prediksi jam ke depan
-- [ ] Instruksi sistem: jawab hanya dari data, Bahasa Indonesia, singkat
-- [ ] Fallback otomatis ke `RuleBasedAssistant` saat offline / tanpa key / error
-- [ ] API key Gemini lewat `local.properties` → BuildConfig, tidak di-commit
+- [x] `GeminiAssistant` mengimplementasi `AssistantClient`: konteks JSON ringkas berisi tempat, skor terkini, keyakinan model, dan prediksi jam ke depan
+- [x] Instruksi sistem: jawab hanya dari data, Bahasa Indonesia, singkat
+- [x] Fallback otomatis ke `RuleBasedAssistant` saat offline / tanpa key / error
+- [x] API key Gemini lewat `local.properties` → BuildConfig, tidak di-commit
 **Selesai jika:** asisten menjawab dari data aplikasi dan tetap jalan saat offline.
 
 ## M5 — Hasil akhir aplikasi (Hari 5)

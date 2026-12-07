@@ -77,4 +77,5 @@ data class SensorSnapshot(
 /** Hasil satu jendela accelerometer (~2 detik). */
 data class MotionReading(val variance: Float, val activity: ActivityState)
 
-data class ChatMessage(val fromUser: Boolean, val text: String)
+/** [source] = asal jawaban asisten (mis. "Gemini" atau "Mode offline"), null untuk pesan pengguna. */
+data class ChatMessage(val fromUser: Boolean, val text: String, val source: String? = null)

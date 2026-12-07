@@ -3,6 +3,8 @@ package com.antrianlive.app
 import android.app.Application
 import android.content.Context
 import com.antrianlive.app.ai.AssistantClient
+import com.antrianlive.app.ai.AssistantRouter
+import com.antrianlive.app.ai.GeminiAssistant
 import com.antrianlive.app.ai.CrowdClassifier
 import com.antrianlive.app.ai.CrowdClassifierLoader
 import com.antrianlive.app.ai.CrowdForecaster
@@ -61,5 +63,12 @@ class AppContainer(context: Context) {
     val trainingStore = TrainingDataStore(File(appContext.filesDir, "training"))
 
     // M6: ganti dengan GeminiAssistant
-    val assistant: AssistantClient = RuleBasedAssistant()
+    /** AI 3 (M4): Gemini bila key ada, otomatis jatuh ke asisten aturan saat offline / error. */
+    val geminiEnabled: Boolean = BuildConfig.GEMINI_API_KEY.isNotBlank()
+    val assistant: AssistantClient = AssistantRouter(
+        gemini = if (geminiEnabled) {
+            GeminiAssistant(BuildConfig.GEMINI_API_KEY, BuildConfig.GEMINI_MODELS.split(',').map { it.trim() }.filter { it.isNotEmpty() })
+        } else null,
+        fallback = RuleBasedAssistant(),
+    )
 }

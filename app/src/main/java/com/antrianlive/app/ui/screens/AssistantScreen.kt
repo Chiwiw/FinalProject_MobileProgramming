@@ -1,7 +1,8 @@
 package com.antrianlive.app.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -39,9 +40,10 @@ import com.antrianlive.app.domain.ChatMessage
 import com.antrianlive.app.ui.viewmodel.AssistantViewModel
 
 private val Suggestions = listOf(
-    "Lobby Tower 2 lagi ramai nggak?",
     "Kantin mana yang paling lega?",
-    "Tempat belajar yang tenang?",
+    "Kapan perpustakaan paling sepi hari ini?",
+    "Lobby Tower 2 lagi ramai nggak?",
+    "Gimana aplikasi ini tahu keramaian?",
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,7 +56,23 @@ fun AssistantScreen(vm: AssistantViewModel, modifier: Modifier = Modifier) {
     LaunchedEffect(messages.size) { if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex) }
 
     Column(modifier.fillMaxSize().statusBarsPadding().imePadding()) {
-        Text("Asisten", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(16.dp))
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 16.dp)) {
+            Text("Asisten", style = MaterialTheme.typography.headlineLarge)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(
+                    Icons.Filled.AutoAwesome,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(16.dp),
+                )
+                Text(
+                    if (vm.geminiEnabled) "Gemini · menjawab dari data sensor & prediksi AI"
+                    else "Mode offline · isi GEMINI_API_KEY untuk memakai Gemini",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         LazyColumn(
             Modifier.weight(1f),
             state = listState,
@@ -87,7 +105,7 @@ fun AssistantScreen(vm: AssistantViewModel, modifier: Modifier = Modifier) {
 
 @Composable
 private fun ChatBubble(m: ChatMessage) {
-    Box(Modifier.fillMaxWidth(), contentAlignment = if (m.fromUser) Alignment.CenterEnd else Alignment.CenterStart) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = if (m.fromUser) Alignment.End else Alignment.Start) {
         Surface(
             shape = MaterialTheme.shapes.large,
             color = if (m.fromUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
@@ -95,7 +113,15 @@ private fun ChatBubble(m: ChatMessage) {
             shadowElevation = if (m.fromUser) 0.dp else 1.dp,
             modifier = Modifier.widthIn(max = 300.dp),
         ) {
-            Text(m.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
+            Text(m.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
+        }
+        m.source?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 8.dp, top = 4.dp),
+            )
         }
     }
 }
