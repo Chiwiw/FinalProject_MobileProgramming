@@ -19,7 +19,7 @@ enum class CrowdLevel(val label: String) {
 enum class PlaceCategory(val label: String) {
     CANTEEN("Kantin"),
     LIBRARY("Perpustakaan"),
-    PRINT("Fotokopi"),
+    LOBBY("Lobi"),
     PARKING("Parkir"),
 }
 

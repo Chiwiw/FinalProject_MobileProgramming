@@ -53,7 +53,8 @@ import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.infowindow.InfoWindow
 import org.osmdroid.views.overlay.infowindow.MarkerInfoWindow
 
-private val CampusCenter = GeoPoint(-7.2819, 112.7948)
+/** Titik tengah kelima tempat demo (Perpustakaan s.d. Kantin Biologi). */
+private val CampusCenter = GeoPoint(-7.2838, 112.7950)
 private const val DEFAULT_ZOOM = 16.0
 
 @Composable

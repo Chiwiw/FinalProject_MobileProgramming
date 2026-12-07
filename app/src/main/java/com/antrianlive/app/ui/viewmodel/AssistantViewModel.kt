@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 
 class AssistantViewModel(private val c: AppContainer) : ViewModel() {
     private val _messages = MutableStateFlow(
-        listOf(ChatMessage(false, "Hai! Tanya aku soal keramaian kantin, perpustakaan, fotokopi, atau parkiran.")),
+        listOf(ChatMessage(false, "Hai! Tanya aku soal keramaian kantin, perpustakaan, lobby Tower 2, atau parkiran.")),
     )
     val messages: StateFlow<List<ChatMessage>> = _messages.asStateFlow()
 

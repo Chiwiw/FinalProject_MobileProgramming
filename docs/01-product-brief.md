@@ -3,7 +3,7 @@
 **Judul:** ANTRIAN-LIVE: Aplikasi Estimasi dan Prediksi Keramaian Tempat Umum Berbasis AI dengan Data Crowdsourced dari Sensor GPS, Accelerometer, dan Mikrofon
 
 ## Masalah
-Mahasiswa sering datang ke tempat yang ternyata penuh: kantin jam makan siang, perpustakaan saat ujian, fotokopi saat deadline, parkiran pagi hari. Google "popular times" bersifat umum, tidak real-time untuk fasilitas kampus, dan tidak mencakup tempat kecil.
+Mahasiswa sering datang ke tempat yang ternyata penuh: kantin jam makan siang, perpustakaan saat ujian, lobi gedung saat pergantian kelas, parkiran pagi hari. Google "popular times" bersifat umum, tidak real-time untuk fasilitas kampus, dan tidak mencakup tempat kecil.
 
 ## Solusi
 Pengguna yang sedang berada di sebuah tempat menyumbang data keramaian secara otomatis dan anonim. Aplikasi menampilkan kondisi saat ini (hijau/kuning/merah), memprediksi jam sepi/ramai, dan menjawab pertanyaan lewat asisten.

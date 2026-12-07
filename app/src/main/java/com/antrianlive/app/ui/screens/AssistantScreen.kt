@@ -39,7 +39,7 @@ import com.antrianlive.app.domain.ChatMessage
 import com.antrianlive.app.ui.viewmodel.AssistantViewModel
 
 private val Suggestions = listOf(
-    "Tempat fotokopi mana yang sepi?",
+    "Lobby Tower 2 lagi ramai nggak?",
     "Kantin mana yang paling lega?",
     "Tempat belajar yang tenang?",
 )

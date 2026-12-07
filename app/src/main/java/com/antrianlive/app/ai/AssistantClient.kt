@@ -19,7 +19,7 @@ class RuleBasedAssistant : AssistantClient {
         val category = when {
             "kantin" in q || "makan" in q -> PlaceCategory.CANTEEN
             "perpus" in q || "belajar" in q -> PlaceCategory.LIBRARY
-            "fotokopi" in q || "print" in q -> PlaceCategory.PRINT
+            "lobi" in q || "lobby" in q || "tower" in q -> PlaceCategory.LOBBY
             "parkir" in q -> PlaceCategory.PARKING
             else -> null
         }
