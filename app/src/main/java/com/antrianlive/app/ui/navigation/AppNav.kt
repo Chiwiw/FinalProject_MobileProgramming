@@ -26,7 +26,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.antrianlive.app.ui.screens.AssistantScreen
-import com.antrianlive.app.ui.screens.ContributeScreen
+import com.antrianlive.app.ui.screens.ContributeRoute
 import com.antrianlive.app.ui.screens.MapScreen
 import com.antrianlive.app.ui.screens.PlaceDetailScreen
 import com.antrianlive.app.ui.screens.PlaceListScreen
@@ -108,7 +108,7 @@ fun AntrianLiveRoot() {
                     onContribute = { nav.navigate(Tab.CONTRIBUTE.route) },
                 )
             }
-            composable(Tab.CONTRIBUTE.route) { ContributeScreen(contributeVm, allPlaces) }
+            composable(Tab.CONTRIBUTE.route) { ContributeRoute(contributeVm, allPlaces) }
             composable(Tab.ASSISTANT.route) { AssistantScreen(assistantVm) }
             composable(Tab.PROFILE.route) { ProfileScreen() }
         }

@@ -65,7 +65,12 @@ data class SensorSnapshot(
     val longitude: Double? = null,
     val accuracyM: Float? = null,
     val activity: ActivityState = ActivityState.UNKNOWN,
-    val noiseDb: Float = 0f,
+    /** Variansi magnitudo percepatan (m/s²)² pada jendela ~2 detik terakhir. */
+    val accelVariance: Float? = null,
+    val noiseDb: Float? = null,
 )
+
+/** Hasil satu jendela accelerometer (~2 detik). */
+data class MotionReading(val variance: Float, val activity: ActivityState)
 
 data class ChatMessage(val fromUser: Boolean, val text: String)

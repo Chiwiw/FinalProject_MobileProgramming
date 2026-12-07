@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hanya folder dataset latih (CSV angka) yang boleh dibagikan lewat FileProvider. -->
+<paths>
+    <files-path name="training" path="training/" />
+</paths>

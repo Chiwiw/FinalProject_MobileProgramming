@@ -6,6 +6,7 @@ import com.antrianlive.app.ai.AssistantClient
 import com.antrianlive.app.ai.RuleBasedAssistant
 import com.antrianlive.app.data.FakePlaceRepository
 import com.antrianlive.app.data.PlaceRepository
+import com.antrianlive.app.data.TrainingDataStore
 import com.antrianlive.app.sensor.LocationTracker
 import com.antrianlive.app.sensor.MotionActivityDetector
 import com.antrianlive.app.sensor.NoiseLevelMeter
@@ -45,6 +46,9 @@ class AppContainer(context: Context) {
     val locationTracker = LocationTracker(appContext)
     val motionDetector = MotionActivityDetector(appContext)
     val noiseMeter = NoiseLevelMeter()
+
+    /** Dataset latih berlabel (M1), sumber data model AI di M2. */
+    val trainingStore = TrainingDataStore(File(appContext.filesDir, "training"))
 
     // M6: ganti dengan GeminiAssistant
     val assistant: AssistantClient = RuleBasedAssistant()

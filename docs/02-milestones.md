@@ -11,13 +11,14 @@ Centang `[x]` saat selesai. **Fokus penilaian: cara AI dipakai dan hasil akhir a
 **Selesai jika:** build hijau dan semua tab bisa dibuka tanpa crash.
 
 ## M1 — Tiga sensor + perekam data berlabel (Hari 1–2)
-- [ ] Alur izin runtime lokasi + mikrofon dengan rationale dan state "ditolak"
-- [ ] GPS: update lokasi, geofence ke tempat terdaftar, tampil akurasi
-- [ ] Accelerometer: variansi gerak + aktivitas STILL / QUEUEING / WALKING tampil live
-- [ ] Mikrofon: level dB tampil live, tanpa menyimpan audio
-- [ ] Sampling berhenti saat keluar layar / toggle mati
-- [ ] **Perekam data berlabel:** pilih label Sepi/Sedang/Ramai, simpan jendela fitur angka (rata-rata, simpangan, puncak dB, variansi gerak, jam, hari, kategori, akurasi GPS) ke CSV. Tidak ada audio
-- [ ] CSV bisa diekspor/dibagikan dari HP ke laptop
+- [x] Alur izin runtime lokasi + mikrofon dengan rationale dan state "ditolak"
+- [x] GPS: update lokasi, geofence ke tempat terdaftar, tampil akurasi
+- [x] Accelerometer: variansi gerak + aktivitas STILL / QUEUEING / WALKING tampil live
+- [x] Mikrofon: level dB tampil live, tanpa menyimpan audio
+- [x] Sampling berhenti saat keluar layar / toggle mati
+- [x] **Perekam data berlabel:** pilih label Sepi/Sedang/Ramai, simpan jendela fitur angka (rata-rata, simpangan, puncak dB, variansi gerak, jam, hari, kategori, akurasi GPS) ke CSV. Tidak ada audio
+- [x] CSV bisa diekspor/dibagikan dari HP ke laptop
+- [ ] Uji di HP nyata: nilai berubah wajar saat diam, berjalan, dan di tempat berisik *(oleh user; emulator sudah lulus)*
 **Selesai jika:** CSV dari HP nyata bisa diambil, nilai sensor berubah wajar saat diam, berjalan, dan di tempat berisik.
 
 ## M2 — AI 1: klasifikasi keramaian + filter anomali (Hari 2–3)
