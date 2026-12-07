@@ -55,10 +55,10 @@ Centang `[x]` saat selesai. **Fokus penilaian: cara AI dipakai dan hasil akhir a
 **Selesai jika:** alur demo mulus dan tidak ada layar yang terlihat "belum jadi".
 
 ## M6 — Demo dan presentasi (Hari 6)
-- [ ] Isi `05-presentasi-5-slide.md` jadi 5 slide sungguhan (screenshot nyata, angka akurasi M2–M3)
-- [ ] Latih skenario demo 3 menit, siapkan data demo yang hidup
-- [ ] Rekam video cadangan demo
-- [ ] Build APK final, uji di perangkat bersih
+- [x] Isi `05-presentasi-5-slide.md` jadi 5 slide sungguhan (screenshot nyata, angka akurasi M2–M3) *(angka survei slide 1 diisi user)*
+- [x] Latih skenario demo 3 menit, siapkan data demo yang hidup *(emulator; gladi di HP nyata oleh user)*
+- [x] Rekam video cadangan demo *(rekaman emulator, `dist/`)*
+- [x] Build APK final, uji di perangkat bersih *(uninstall + install bersih di emulator; HP nyata oleh user)*
 **Selesai jika:** demo 3 menit berjalan 3x berturut-turut tanpa masalah.
 
 ## M7 — Opsional (sisa waktu, urut prioritas)

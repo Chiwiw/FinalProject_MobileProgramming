@@ -13,4 +13,5 @@ __pycache__/
 .cxx/
 *.apk
 *.aab
+/dist/
 app/google-services.json

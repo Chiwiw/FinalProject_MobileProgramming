@@ -52,6 +52,7 @@ data class AssistantContext(
                     put("waktuTerbaikHariIni", when (val b = bestTime(p)) {
                         is BestTime.At -> if (b.isNow) "sekarang" else "%02d.00 (skor %d)".format(b.point.hour, b.point.score)
                         BestTime.ClosedToday -> "sudah tutup"
+                        BestTime.BeyondForecast -> "masih buka, tapi di luar jam prediksi (07-21)"
                     })
                 })
             }

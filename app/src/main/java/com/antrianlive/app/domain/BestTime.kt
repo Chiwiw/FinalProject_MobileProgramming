@@ -5,6 +5,8 @@ sealed interface BestTime {
     /** [point] = jam dengan prediksi paling sepi dari sekarang sampai tutup. [isNow] = sekarang sudah yang terbaik. */
     data class At(val point: ForecastPoint, val isNow: Boolean) : BestTime
     data object ClosedToday : BestTime
+    /** Masih buka (mis. 24 jam), tapi jam prediksi model (07–21) sudah lewat. */
+    data object BeyondForecast : BestTime
 }
 
 object BestTimeFinder {
@@ -23,7 +25,8 @@ object BestTimeFinder {
     fun find(forecast: List<ForecastPoint>, nowHour: Int, openHours: String): BestTime {
         val open = openRange(openHours)
         val candidates = forecast.filter { it.hour >= nowHour && (open == null || it.hour in open) }
-        val best = candidates.minByOrNull { it.score } ?: return BestTime.ClosedToday
+        val best = candidates.minByOrNull { it.score }
+            ?: return if (isOpen(openHours, nowHour)) BestTime.BeyondForecast else BestTime.ClosedToday
         return BestTime.At(best, isNow = best.hour == nowHour)
     }
 }

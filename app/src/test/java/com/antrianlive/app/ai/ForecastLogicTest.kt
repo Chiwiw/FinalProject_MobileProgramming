@@ -65,6 +65,8 @@ class ForecastLogicTest {
         val best = BestTimeFinder.find(fc, nowHour = 10, openHours = "07.00–17.00")
         assertTrue(best is BestTime.At && best.point.hour == 11 && !best.isNow)
         assertEquals(BestTime.ClosedToday, BestTimeFinder.find(fc, nowHour = 17, openHours = "07.00–17.00"))
+        assertEquals(BestTime.BeyondForecast, BestTimeFinder.find(fc, nowHour = 22, openHours = "24 jam"))
+        assertTrue(BestTimeFinder.isOpen("24 jam", 2))
         assertEquals(CrowdLevel.QUIET, CrowdLevel.fromScore(30))
     }
 }

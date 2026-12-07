@@ -47,7 +47,8 @@ import kotlin.math.roundToInt
 private fun forecastFootnote(place: Place, info: ModelInfo, currentHour: Int): String {
     if (!place.forecastByModel) return "Perkiraan dari profil contoh (model belum dimuat)."
     val parts = mutableListOf("${info.name}: pola jam, hari & jenis tempat")
-    if (ForestForecaster.usesLiveScore(place, currentHour)) parts += "disesuaikan dengan skor terkini"
+    val inRange = place.forecast.any { it.hour == currentHour }
+    if (inRange && ForestForecaster.usesLiveScore(place, currentHour)) parts += "disesuaikan dengan skor terkini"
     val mae = info.mae
     val base = info.baselineMae
     if (mae != null && base != null) parts += "rata-rata meleset ±${mae.roundToInt()} poin (cara lama ±${base.roundToInt()})"
@@ -59,6 +60,7 @@ private fun forecastFootnote(place: Place, info: ModelInfo, currentHour: Int): S
 private fun BestTimeCard(best: BestTime) {
     val (label, headline, detail) = when (best) {
         is BestTime.ClosedToday -> Triple("Waktu terbaik berkunjung", "Sudah tutup hari ini", "Coba lagi besok saat jam buka.")
+        is BestTime.BeyondForecast -> Triple("Waktu terbaik berkunjung", "Buka 24 jam", "Prediksi AI mencakup 07.00–21.00. Sekarang lihat skor live di atas.")
         is BestTime.At -> {
             val level = CrowdLevel.fromScore(best.point.score)
             val hours = "%02d.00–%02d.00".format(best.point.hour, best.point.hour + 1)

@@ -38,7 +38,7 @@ object SeedData {
         Place(
             id = "lobby-tower2", name = "Lobby Tower 2 ITS",
             category = PlaceCategory.LOBBY, latitude = -7.2852456, longitude = 112.7953424, radiusM = 50f,
-            openHours = "06.00–21.00", score = 22, contributors = 2, updatedMinutesAgo = 11,
+            openHours = "24 jam", score = 22, contributors = 2, updatedMinutesAgo = 11,
             forecast = forecastOf(9 to 70, 13 to 80),
         ),
         Place(

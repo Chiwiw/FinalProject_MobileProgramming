@@ -55,6 +55,7 @@ class RuleBasedAssistant : AssistantClient {
                     else " Prediksi paling lega hari ini sekitar %02d.00 (skor %d).".format(b.point.hour, b.point.score),
                 )
                 BestTime.ClosedToday -> if (open.isNotEmpty()) append(" Sebentar lagi tutup, jadi cepat ya.")
+                BestTime.BeyondForecast -> append(" Tempat ini buka 24 jam; prediksi per jam tersedia lagi besok mulai 07.00.")
             }
         }
         return AssistantReply(text, SOURCE)
