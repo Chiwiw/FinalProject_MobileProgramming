@@ -9,8 +9,8 @@ import kotlin.math.roundToInt
 
 /**
  * Tempat demo di kampus ITS Sukolilo. Koordinat dari OpenStreetMap (Nominatim).
- * Parkir Motor Teknik Elektro belum dipetakan di OSM: titiknya memakai gedung Teknik Elektro ITS
- * dengan radius lebih besar. Koreksi dari HP di lokasi bila perlu.
+ * Parkir Motor Teknik Elektro belum bernama di OSM: titiknya di sisi kiri (barat) Jalan Teknik Industri,
+ * tepat setelah belok kiri dari Jalan Teknik Mesin (belokan sesudah arah Tower 2 / Titik Nol ITS).
  * Skor, kontributor, dan profil jam di bawah masih data contoh (bukan hasil pengukuran).
  */
 object SeedData {
@@ -42,7 +42,7 @@ object SeedData {
         ),
         Place(
             id = "parkir-motor-elektro", name = "Parkir Motor Teknik Elektro",
-            category = PlaceCategory.PARKING, latitude = -7.2849263, longitude = 112.7960776, radiusM = 70f,
+            category = PlaceCategory.PARKING, latitude = -7.2852000, longitude = 112.7968300, radiusM = 50f,
             openHours = "06.00–21.00", score = 65, contributors = 5, updatedMinutesAgo = 4,
             forecast = forecastOf(8 to 90, 16 to 70),
         ),
