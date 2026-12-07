@@ -21,7 +21,7 @@ Yang masih harus diisi: angka survei di slide 1 (`[__ dari __]`).
 
 Catatan demo jam 16.00: Kantin Pusat sudah "Tutup" (07.00–16.00), Kantin Biologi buka sampai 17.00, Perpustakaan dan Parkir masih buka, Lobby Tower 2 buka 24 jam.
 Sebelum maju: buka Asisten sekali (koneksi pertama setelah HP menyala bisa gagal), dan jangan menepuk HP di 10 detik pertama sensor (jendela pertama bisa ditolak filter anomali, tombol Kirim menunggu jendela berikutnya).
-Gladi di emulator: skenario otomatis (`dist/demo_run.ps1`, tidak di-commit) lulus 4 dari 5 putaran, ±126 detik tanpa crash. Video cadangan: `dist/ANTRIAN-LIVE-demo-cadangan.mp4`.
+Gladi di emulator: skenario otomatis (`dist/demo_run.ps1`, tidak di-commit) lulus 4 dari 6 putaran, ±126 detik, tanpa crash; 2 putaran gagal karena tombol Kirim masih menunggu prediksi AI saat skrip mengetuk. Video cadangan: `dist/ANTRIAN-LIVE-demo-cadangan.mp4`.
 
 ## Pertanyaan penguji yang mungkin muncul
 - Bagaimana akurasinya? (akurasi + confusion matrix M2, MAE M3, dibanding baseline)
