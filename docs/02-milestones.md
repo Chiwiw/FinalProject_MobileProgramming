@@ -1,0 +1,67 @@
+# 02 — Milestones
+
+Centang `[x]` saat selesai. **Fokus penilaian: cara AI dipakai dan hasil akhir aplikasi.** Tenggat < 1 minggu, jadi **M0–M6 wajib**, M7 hanya jika ada sisa waktu. Target hari bersifat panduan.
+
+## M0 — Setup dan build hijau (Hari 1)
+- [x] Gradle wrapper ada, Gradle sync dan `assembleDebug` sukses (perbaiki error kompilasi scaffold)
+- [ ] Buat API key Maps SDK for Android, taruh di `local.properties` *(aksi manual user)*
+- [x] Aplikasi jalan di perangkat: semua tab dan Detail terbuka tanpa crash (emulator)
+- [ ] Peta menampilkan ubin + marker berwarna *(menunggu API key Maps)*
+- [x] `git init`, commit pertama, `local.properties` tidak ikut, terhubung ke repo GitHub
+**Selesai jika:** build hijau dan semua tab bisa dibuka tanpa crash.
+
+## M1 — Tiga sensor + perekam data berlabel (Hari 1–2)
+- [ ] Alur izin runtime lokasi + mikrofon dengan rationale dan state "ditolak"
+- [ ] GPS: update lokasi, geofence ke tempat terdaftar, tampil akurasi
+- [ ] Accelerometer: variansi gerak + aktivitas STILL / QUEUEING / WALKING tampil live
+- [ ] Mikrofon: level dB tampil live, tanpa menyimpan audio
+- [ ] Sampling berhenti saat keluar layar / toggle mati
+- [ ] **Perekam data berlabel:** pilih label Sepi/Sedang/Ramai, simpan jendela fitur angka (rata-rata, simpangan, puncak dB, variansi gerak, jam, hari, kategori, akurasi GPS) ke CSV. Tidak ada audio
+- [ ] CSV bisa diekspor/dibagikan dari HP ke laptop
+**Selesai jika:** CSV dari HP nyata bisa diambil, nilai sensor berubah wajar saat diam, berjalan, dan di tempat berisik.
+
+## M2 — AI 1: klasifikasi keramaian + filter anomali (Hari 2–3)
+- [ ] Rekam data di 3–4 tempat dalam kondisi sepi/sedang/ramai (target ≥ 150 jendela berlabel)
+- [ ] Notebook/script Python (`ml/`): latih model kecil (pohon keputusan / regresi logistik), laporkan akurasi + confusion matrix, bandingkan dengan `CrowdScoring` (baseline aturan)
+- [ ] Ekspor model ke JSON di `app/src/main/assets/`, inferensi dengan Kotlin murni (tanpa dependency baru)
+- [ ] `CrowdClassifier` di `ai/`: keluarkan level + skor + keyakinan; `CrowdScoring` jadi fallback
+- [ ] **Filter anomali:** dB di luar 20–110, akurasi GPS > 50 m, lonjakan sesaat, pencilan terhadap sampel lain di tempat yang sama; sampel ditolak disertai alasan
+- [ ] Prediksi live tampil di layar Kontribusi
+**Selesai jika:** prediksi tampil live di HP, ada angka akurasi dan confusion matrix untuk slide.
+
+## M3 — AI 2: prediksi per jam + waktu terbaik (Hari 3)
+- [ ] Dataset per jam: data rekaman + data sintetis berbasis profil (disebut jujur di slide)
+- [ ] Latih model prediksi (fitur: jam, hari, akhir pekan, kategori tempat, skor terkini), laporkan MAE vs baseline (rata-rata profil jam)
+- [ ] Ekspor ke `assets/`, ganti isi `ai/CrowdForecaster.kt`
+- [ ] Grafik detail dan "waktu terbaik berkunjung" berasal dari model
+**Selesai jika:** grafik detail berasal dari model, ada angka error dibanding baseline.
+
+## M4 — AI 3: asisten Gemini (Hari 4)
+- [ ] `GeminiAssistant` mengimplementasi `AssistantClient`: konteks JSON ringkas berisi tempat, skor terkini, keyakinan model, dan prediksi jam ke depan
+- [ ] Instruksi sistem: jawab hanya dari data, Bahasa Indonesia, singkat
+- [ ] Fallback otomatis ke `RuleBasedAssistant` saat offline / tanpa key / error
+- [ ] API key Gemini lewat `local.properties` → BuildConfig, tidak di-commit
+**Selesai jika:** asisten menjawab dari data aplikasi dan tetap jalan saat offline.
+
+## M5 — Hasil akhir aplikasi (Hari 5)
+- [ ] AI terlihat di UI: keyakinan model, alasan singkat (fitur dominan), jumlah sampel ditolak, label "Prediksi AI"
+- [ ] Ganti `SeedData` dengan nama dan koordinat tempat asli yang dipakai demo
+- [ ] Peta → Detail → Kontribusi → Asisten mulus; kamera peta animasi ke tempat terpilih
+- [ ] Loading / Empty / Error / Izin ditolak di semua layar
+- [ ] Light dan dark mode dicek, teks konsisten Bahasa Indonesia
+- [ ] Ikon aplikasi (adaptive) + splash
+**Selesai jika:** alur demo mulus dan tidak ada layar yang terlihat "belum jadi".
+
+## M6 — Demo dan presentasi (Hari 6)
+- [ ] Isi `05-presentasi-5-slide.md` jadi 5 slide sungguhan (screenshot nyata, angka akurasi M2–M3)
+- [ ] Latih skenario demo 3 menit, siapkan data demo yang hidup
+- [ ] Rekam video cadangan demo
+- [ ] Build APK final, uji di perangkat bersih
+**Selesai jika:** demo 3 menit berjalan 3x berturut-turut tanpa masalah.
+
+## M7 — Opsional (sisa waktu, urut prioritas)
+- [ ] Firebase Auth anonim + Firestore: stream skor real-time, kirim sampel anonim (`uidHash`)
+- [ ] Notifikasi lokal "Perpustakaan sudah sepi" (+ izin POST_NOTIFICATIONS)
+- [ ] Cache offline (DataStore/Room)
+- [ ] Poin kontribusi di Profil
+**Selesai jika:** dua HP melihat skor yang sama (untuk bagian Firebase).

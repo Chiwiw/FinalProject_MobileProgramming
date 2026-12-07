@@ -1,0 +1,71 @@
+package com.antrianlive.app.domain
+
+enum class CrowdLevel(val label: String) {
+    QUIET("Sepi"),
+    MODERATE("Sedang"),
+    BUSY("Ramai"),
+    UNKNOWN("Belum ada data");
+
+    companion object {
+        fun fromScore(score: Int?): CrowdLevel = when {
+            score == null -> UNKNOWN
+            score < 35 -> QUIET
+            score < 70 -> MODERATE
+            else -> BUSY
+        }
+    }
+}
+
+enum class PlaceCategory(val label: String) {
+    CANTEEN("Kantin"),
+    LIBRARY("Perpustakaan"),
+    PRINT("Fotokopi"),
+    PARKING("Parkir"),
+}
+
+enum class ActivityState(val label: String) {
+    STILL("Diam"),
+    QUEUEING("Mengantri"),
+    WALKING("Berjalan"),
+    UNKNOWN("Belum terdeteksi"),
+}
+
+/** Skor keramaian 0..100 untuk satu jam (07..21). */
+data class ForecastPoint(val hour: Int, val score: Int)
+
+data class Place(
+    val id: String,
+    val name: String,
+    val category: PlaceCategory,
+    val latitude: Double,
+    val longitude: Double,
+    /** Radius geofence (meter). Pengguna dianggap "berada di tempat" jika jaraknya <= radius. */
+    val radiusM: Float,
+    val openHours: String,
+    /** Skor keramaian saat ini 0..100. */
+    val score: Int,
+    val contributors: Int,
+    val updatedMinutesAgo: Int,
+    val forecast: List<ForecastPoint>,
+) {
+    val level: CrowdLevel get() = CrowdLevel.fromScore(score)
+}
+
+/** Satu paket data dari sensor pengguna yang sedang berada di sebuah tempat. */
+data class CrowdSample(
+    val placeId: String,
+    val noiseDb: Float,
+    val activity: ActivityState,
+    val timestampMs: Long,
+)
+
+/** Nilai terkini dari 3 sensor (GPS, accelerometer, mikrofon). */
+data class SensorSnapshot(
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val accuracyM: Float? = null,
+    val activity: ActivityState = ActivityState.UNKNOWN,
+    val noiseDb: Float = 0f,
+)
+
+data class ChatMessage(val fromUser: Boolean, val text: String)

@@ -1,0 +1,24 @@
+# 05 — Presentasi 5 Slide
+
+Gunakan screenshot nyata dari M5. Satu pesan per slide, sedikit teks. **AI adalah bintang utama.**
+
+1. **Masalah dan latar belakang.** Keramaian tak terduga di kantin/perpus/fotokopi/parkir; popular times Google tidak cukup. Tambah 1 angka (survei kecil 10–20 teman).
+2. **Solusi dan 3 sensor.** Peta keramaian live, kontribusi pasif. Tabel GPS/Accelerometer/Mikrofon dan fungsinya. Tekankan privasi: hanya dB. 2–3 screenshot.
+3. **Pipeline AI.** Diagram: sensor → fitur → filter anomali → model klasifikasi → skor → model prediksi per jam → asisten Gemini. Sebutkan data latih (jumlah jendela, tempat, label).
+4. **Hasil AI.** Akurasi + confusion matrix klasifikasi vs baseline aturan; MAE prediksi vs baseline profil jam; contoh jawaban asisten. Jujur soal data sintetis.
+5. **Demo, dampak, dan pengembangan lanjutan.** Dampak (hemat waktu, kurangi penumpukan), rencana: Firebase multi-perangkat, lebih banyak data, lebih banyak kampus.
+
+## Skrip demo 3 menit
+1. (20 dtk) Buka Peta: marker berwarna, ketuk Kantin → detail + grafik prediksi AI + waktu terbaik.
+2. (70 dtk) Layar Kontribusi di HP nyata: nyalakan toggle, 3 sensor berubah, kartu "Prediksi AI" berubah saat ditepuk/berisik, tunjukkan sampel ditolak filter anomali, kirim data, skor tempat berubah.
+3. (40 dtk) Asisten: "Fotokopi mana yang sepi jam 2 nanti?" (jawaban dari prediksi model). Matikan internet → fallback tetap menjawab.
+4. (20 dtk) Dark mode.
+5. (30 dtk) Penutup: angka akurasi, dampak, rencana.
+
+## Pertanyaan penguji yang mungkin muncul
+- Bagaimana akurasinya? (akurasi + confusion matrix M2, MAE M3, dibanding baseline)
+- Modelnya dilatih dari data apa? (rekaman sendiri berlabel; data per jam sebagian sintetis)
+- Kenapa tidak cukup pakai aturan if-else? (bandingkan angka model vs `CrowdScoring`)
+- Bagaimana privasi mikrofon? (hanya dB, tidak ada audio)
+- Bagaimana kalau tidak ada pengguna? (cold start: model prediksi + seed)
+- Apa bedanya dengan Google popular times? (real-time, fasilitas kampus, tempat kecil)
