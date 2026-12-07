@@ -4,9 +4,9 @@ Centang `[x]` saat selesai. **Fokus penilaian: cara AI dipakai dan hasil akhir a
 
 ## M0 — Setup dan build hijau (Hari 1)
 - [x] Gradle wrapper ada, Gradle sync dan `assembleDebug` sukses (perbaiki error kompilasi scaffold)
-- [ ] Buat API key Maps SDK for Android, taruh di `local.properties` *(aksi manual user)*
+- [x] Peta gratis tanpa API key: Google Maps diganti OpenStreetMap (osmdroid, `TileSourceFactory.MAPNIK`)
 - [x] Aplikasi jalan di perangkat: semua tab dan Detail terbuka tanpa crash (emulator)
-- [ ] Peta menampilkan ubin + marker berwarna *(menunggu API key Maps)*
+- [x] Peta menampilkan ubin + marker berwarna, ketuk marker → info → Detail, dark mode
 - [x] `git init`, commit pertama, `local.properties` tidak ikut, terhubung ke repo GitHub
 **Selesai jika:** build hijau dan semua tab bisa dibuka tanpa crash.
 

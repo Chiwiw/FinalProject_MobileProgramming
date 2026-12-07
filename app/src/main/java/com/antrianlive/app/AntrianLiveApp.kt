@@ -9,6 +9,8 @@ import com.antrianlive.app.data.PlaceRepository
 import com.antrianlive.app.sensor.LocationTracker
 import com.antrianlive.app.sensor.MotionActivityDetector
 import com.antrianlive.app.sensor.NoiseLevelMeter
+import org.osmdroid.config.Configuration
+import java.io.File
 
 class AntrianLiveApp : Application() {
     lateinit var container: AppContainer
@@ -16,7 +18,20 @@ class AntrianLiveApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        configureOsmdroid()
         container = AppContainer(this)
+    }
+
+    /**
+     * osmdroid (peta OpenStreetMap): server tile OSM mewajibkan User-Agent yang jelas.
+     * Cache tile disimpan di folder cache aplikasi, jadi tidak perlu izin storage.
+     */
+    private fun configureOsmdroid() {
+        val config = Configuration.getInstance()
+        config.userAgentValue = packageName
+        val base = File(cacheDir, "osmdroid")
+        config.osmdroidBasePath = base
+        config.osmdroidTileCache = File(base, "tiles")
     }
 }
 

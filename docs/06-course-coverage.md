@@ -13,7 +13,7 @@ Daftar umum materi Pemrograman Mobile yang ditunjukkan oleh aplikasi (tidak mema
 | Sensor: Accelerometer | Deteksi aktivitas | M1 | [ ] |
 | Sensor: Mikrofon | Level dB | M1 | [ ] |
 | Penyimpanan file | Perekam data berlabel (CSV) + ekspor | M1 | [ ] |
-| Google Maps | Peta + marker berwarna | M0, M5 | [ ] |
+| Peta (OpenStreetMap / osmdroid) | Peta + marker berwarna | M0, M5 | [ ] |
 | AI on-device | Klasifikasi keramaian, filter anomali, prediksi per jam | M2–M3 | [ ] |
 | Networking / API | Gemini API | M4 | [ ] |
 | Firebase (opsional) | Auth anonim + Firestore real-time | M7 | [ ] |

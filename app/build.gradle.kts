@@ -23,8 +23,6 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
-        // Isi MAPS_API_KEY di local.properties (JANGAN di-commit)
-        manifestPlaceholders["MAPS_API_KEY"] = localProps.getProperty("MAPS_API_KEY", "")
     }
 
     buildTypes {
@@ -54,8 +52,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.maps.compose)
-    implementation(libs.play.services.maps)
+    implementation(libs.osmdroid.android) // peta OpenStreetMap, gratis tanpa API key
     implementation(libs.play.services.location)
     implementation(libs.kotlinx.coroutines.android)
     debugImplementation(libs.androidx.compose.ui.tooling)

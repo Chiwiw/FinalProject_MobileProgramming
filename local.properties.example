@@ -1,3 +1,5 @@
 # Salin menjadi local.properties lalu isi. File local.properties TIDAK boleh di-commit.
 # sdk.dir diisi otomatis oleh Android Studio.
-MAPS_API_KEY=ISI_API_KEY_GOOGLE_MAPS_ANDROID_SDK
+# Peta memakai OpenStreetMap (osmdroid): tidak perlu API key.
+# M4: key gratis dari Google AI Studio (https://aistudio.google.com/apikey)
+GEMINI_API_KEY=ISI_API_KEY_GEMINI

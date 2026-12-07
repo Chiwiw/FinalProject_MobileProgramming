@@ -16,7 +16,7 @@ Tenggat < 1 minggu: M0–M6 wajib, M7 opsional (lihat `docs/02-milestones.md`).
 
 ## 2. Tech stack (jangan ganti tanpa alasan kuat)
 - Kotlin 2.0, Jetpack Compose + Material 3, Navigation Compose, ViewModel + StateFlow
-- Google Maps Compose, Fused Location Provider
+- Peta: OpenStreetMap via osmdroid (`TileSourceFactory.MAPNIK`, gratis tanpa API key); lokasi: Fused Location Provider
 - Manual DI lewat `AppContainer` (tanpa Hilt, supaya sederhana)
 - AI: model kecil dilatih di Python (`ml/`), diekspor ke JSON di `assets/`, inferensi Kotlin murni (M2–M3); Gemini API untuk asisten (M4)
 - Backend (opsional, M7): Firebase Auth + Firestore
@@ -29,7 +29,7 @@ Tenggat < 1 minggu: M0–M6 wajib, M7 opsional (lihat `docs/02-milestones.md`).
 ./gradlew installDebug         # pasang ke perangkat/emulator
 ./gradlew lint                 # lint
 ```
-Setup awal: salin `local.properties.example` ke `local.properties`, isi `MAPS_API_KEY`. Detail di M0, `docs/02-milestones.md`.
+Setup awal: tidak perlu API key untuk peta. Mulai M4, isi `GEMINI_API_KEY` di `local.properties` (lihat `local.properties.example`).
 
 ## 4. Struktur kode (`app/src/main/java/com/antrianlive/app/`)
 ```
@@ -74,6 +74,7 @@ Baca `docs/03-ui-design-spec.md` sebelum menyentuh `ui/`.
 - Mikrofon: HANYA hitung level dB. Dilarang menyimpan, menulis ke disk, atau mengirim audio. Pertahankan komentar privasi di `NoiseLevelMeter`.
 - Lokasi yang dikirim ke server harus anonim (ID pengguna di-hash, tanpa nama). Hanya diambil saat toggle "Bagikan kondisi sekitar" aktif.
 - Jangan commit API key atau `google-services.json`. Kunci dibaca dari `local.properties`.
+- Peta OSM: pertahankan User-Agent osmdroid (`AntrianLiveApp`) dan teks atribusi "© OpenStreetMap contributors".
 - Minta izin runtime hanya saat dibutuhkan, dan tangani kondisi izin ditolak dengan UI yang jelas.
 
 ## 8. Larangan
