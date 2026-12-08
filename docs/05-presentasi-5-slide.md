@@ -1,5 +1,7 @@
 # 05 — Presentasi 5 Slide
 
+> **Diperbarui 2026-12-08:** dosen meminta template PPT resmi. Deck final kini `ANTRIAN-LIVE - Presentasi.pptx` (15 slide, struktur template dosen), skripnya di `docs/07-skrip-presentasi.md`. Dokumen ini disimpan sebagai sumber isi dan angka.
+
 Gunakan screenshot nyata dari M5. Satu pesan per slide, sedikit teks. **AI adalah bintang utama.**
 
 **Deck jadi (M6):** https://claude.ai/artifact/SfjNdqDDhj47KHBeYDs4za (bisa diekspor ke PPTX/PDF). Skrip bicara ada di catatan pembicara tiap slide.
