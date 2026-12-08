@@ -2,16 +2,16 @@
 
 ## 1. Konteks proyek
 Final project mata kuliah Pemrograman Mobile (Android).
-**Judul resmi:** *ANTRIAN-LIVE: Aplikasi Estimasi dan Prediksi Keramaian Tempat Umum Berbasis AI dengan Data Crowdsourced dari Sensor GPS, Accelerometer, dan Mikrofon*
+**Judul resmi:** *ANTRIAN-LIVE: Aplikasi Estimasi dan Prediksi Keramaian Tempat Umum Berbasis AI dengan Data Crowdsourced dari Sensor GPS, Accelerometer, Mikrofon, dan Proximity*
 
 Kriteria dosen:
-1. Memakai 3 sensor yang pernah dipelajari, GPS wajib. Di sini: **GPS, Accelerometer, Mikrofon (level dB)**.
+1. Memakai Maps/GPS + minimal 3 sensor lain (sesuai template PPT dosen). Di sini: **GPS + Accelerometer, Mikrofon (level dB), Proximity**.
 2. Mengimplementasikan sebanyak mungkin materi kuliah (lihat `docs/06-course-coverage.md`).
 3. Fitur AI sangat dianjurkan sebagai nilai tambah.
 4. Dipresentasikan dengan **5 slide** (`docs/05-presentasi-5-slide.md`).
 5. Ide tidak boleh sama dengan ide mahasiswa lain. Jangan menambah fitur yang membuatnya mirip: pelaporan foto, marketplace, tracking lari, itinerary wisata, navigasi/rute, AR.
 
-Urutan prioritas penilaian: (1) demo stabil, (2) **fitur AI yang nyata dan bisa dijelaskan** (model dilatih sendiri + Gemini), (3) 3 sensor benar-benar bekerja, (4) hasil akhir aplikasi / UI rapi dan konsisten, (5) cakupan materi, (6) slide.
+Urutan prioritas penilaian: (1) demo stabil, (2) **fitur AI yang nyata dan bisa dijelaskan** (model dilatih sendiri + Gemini), (3) GPS + 3 sensor benar-benar bekerja, (4) hasil akhir aplikasi / UI rapi dan konsisten, (5) cakupan materi, (6) slide.
 Tenggat < 1 minggu: M0–M6 wajib, M7 opsional (lihat `docs/02-milestones.md`).
 
 ## 2. Tech stack (jangan ganti tanpa alasan kuat)

@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -201,6 +202,19 @@ fun ContributeScreen(
             extra = if (state.sampling && state.micError == null) {
                 { NoiseLevelBar(snap.noiseDb) }
             } else null,
+        )
+        SensorTile(
+            icon = Icons.Filled.Sensors, title = "PROXIMITY",
+            value = when {
+                !state.sampling -> "—"
+                snap.proximityCovered == true -> "Tertutup"
+                snap.proximityCovered == false -> "Terbuka"
+                else -> "Menunggu bacaan…"
+            },
+            caption = if (state.sampling && snap.proximityCovered == true) "HP di saku? Data teredam akan ditolak AI"
+            else "Mendeteksi HP di saku atau tas",
+            active = state.sampling,
+            error = state.proximityError.takeIf { state.sampling },
         )
 
         AiPredictionCard(

@@ -9,6 +9,7 @@ import kotlin.math.sqrt
 /**
  * Filter anomali: menolak jendela sensor yang tidak mencerminkan keramaian, beserta alasannya.
  * Aturan 1–4 identik dengan ml/common.py anomaly_reasons() (dipakai juga saat melatih model).
+ * Aturan proximity (HP tertutup) khusus di aplikasi: dataset Python tidak punya kolom proximity.
  * Aturan 5 (pencilan) memakai riwayat sampel yang diterima di tempat yang sama selama sesi ini.
  */
 class AnomalyFilter(
@@ -22,13 +23,17 @@ class AnomalyFilter(
     /** Kosong = diterima (dan dicatat ke riwayat tempat). */
     fun evaluate(f: WindowFeatures, placeId: String?): List<String> {
         val reasons = buildList {
+            if (f.coveredRatio >= COVERED_MIN_RATIO) {
+                add("HP tertutup (sensor proximity). Mikrofon teredam, data tidak dipakai")
+            }
             if (f.dbMean < MIN_DB) add("Suara terlalu redup (${f.dbMean.roundToInt()} dB). Mikrofon tertutup?")
             if (f.dbMax > MAX_DB) add("Suara terlalu keras/terdistorsi (${f.dbMax.roundToInt()} dB)")
             f.gpsAccuracyM?.let { if (it > MAX_GPS_ACCURACY_M) add("Akurasi GPS buruk (±${it.roundToInt()} m)") }
             if (f.activity == ActivityState.STILL && f.dbMax - f.dbP90 > SPIKE_DB) {
                 add("Lonjakan suara sesaat (mis. benturan), bukan keramaian")
             }
-            if (f.activity == ActivityState.WALKING && f.dbMean < POCKET_MAX_DB && f.dbStd < POCKET_MAX_STD) {
+            // Cadangan untuk HP tanpa sensor proximity: tebak dari gerak + suara.
+            if (f.coveredRatio < COVERED_MIN_RATIO && f.activity == ActivityState.WALKING && f.dbMean < POCKET_MAX_DB && f.dbStd < POCKET_MAX_STD) {
                 add("HP sepertinya di saku atau tas")
             }
             if (placeId != null) outlierReason(placeId, f.dbMean)?.let { add(it) }
@@ -61,5 +66,6 @@ class AnomalyFilter(
         const val SPIKE_DB = 20f
         const val POCKET_MAX_DB = 30f
         const val POCKET_MAX_STD = 1f
+        const val COVERED_MIN_RATIO = 0.5f
     }
 }

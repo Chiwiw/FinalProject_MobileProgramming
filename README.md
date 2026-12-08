@@ -1,13 +1,13 @@
 # ANTRIAN-LIVE
 
-**Aplikasi Estimasi dan Prediksi Keramaian Tempat Umum Berbasis AI dengan Data Crowdsourced dari Sensor GPS, Accelerometer, dan Mikrofon.** Final project mata kuliah Pemrograman Mobile.
+**Aplikasi Estimasi dan Prediksi Keramaian Tempat Umum Berbasis AI dengan Data Crowdsourced dari Sensor GPS, Accelerometer, Mikrofon, dan Proximity.** Final project mata kuliah Pemrograman Mobile.
 
 Cek keramaian kantin, perpustakaan, lobi, dan parkiran kampus sebelum berangkat. Pengguna yang sedang berada di lokasi menyumbang kondisi sekitar lewat sensor HP, lalu AI mengubahnya menjadi skor keramaian, prediksi per jam, dan jawaban asisten.
 
 ## Fitur
 
 - **Peta keramaian live** (OpenStreetMap): marker hijau/kuning/merah, carousel tempat, kamera mengikuti tempat terpilih.
-- **Kontribusi dari 3 sensor**: GPS (geofence tempat), accelerometer (diam / mengantre / berjalan), mikrofon (**hanya level dB**, audio tidak direkam).
+- **Kontribusi dari GPS + 3 sensor**: GPS (geofence tempat), accelerometer (diam / mengantre / berjalan), mikrofon (**hanya level dB**, audio tidak direkam), proximity (HP di saku/tas: data teredam ditolak filter AI).
 - **AI 1 · Klasifikasi keramaian**: regresi logistik yang dilatih sendiri (akurasi 87% vs aturan manual 75%), plus filter anomali yang menolak data janggal beserta alasannya.
 - **AI 2 · Prediksi per jam**: Random Forest yang dilatih sendiri dan dikoreksi skor terkini (meleset ±5,9 poin vs ±10,6 untuk rata-rata per jam). Menampilkan "waktu terbaik berkunjung" dengan memperhatikan jam buka.
 - **AI 3 · Asisten Gemini**: menjawab pertanyaan dalam bahasa sehari-hari, hanya dari data kedua model di atas. Kalau offline atau tanpa API key, asisten otomatis beralih ke mode aturan.

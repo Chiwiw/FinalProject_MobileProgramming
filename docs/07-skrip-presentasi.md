@@ -23,7 +23,7 @@ Satu cerita, lima langkah:
 | Bagian | Waktu | Catatan |
 |---|---|---|
 | Slide 1 · Masalah | 1 menit | Bangun rasa "iya, aku juga pernah" |
-| Slide 2 · Solusi | 1 menit | Tiga sensor + privasi |
+| Slide 2 · Solusi | 1 menit | GPS + 3 sensor + privasi |
 | Slide 3 · Cara kerja AI | 1,5 menit | Bagian terpenting untuk nilai AI |
 | Slide 4 · Hasil | 1,5 menit | Angka + kejujuran soal data |
 | Demo langsung | 3 menit | Lihat bagian Demo |
@@ -61,7 +61,7 @@ Kalau waktunya lebih pendek, singkat slide 1 dan 2. **Jangan memotong slide 3 da
   - **Accelerometer**: *"tahu kamu sedang diam, mengantre pelan-pelan, atau berjalan."* Orang yang mengantre punya pola gerak khas.
   - **Mikrofon**: *"mengukur seberapa bising, dalam desibel."* Tempat ramai cenderung lebih bising.
 - **Privasi** (katakan dengan tegas, karena ini pasti ditanya): *"Suara tidak pernah direkam. Aplikasi hanya membaca satu angka, yaitu desibel. Tidak ada akun dan tidak ada nama."*
-- Tunjuk dua layar di kanan: kiri layar kontribusi dengan tiga sensor live, kanan detail tempat dengan prediksi AI.
+- Tunjuk dua layar di kanan: kiri layar kontribusi dengan sensor live, kanan detail tempat dengan prediksi AI.
 
 **Transisi:** *"Angka-angka sensor ini belum berarti apa-apa kalau tidak diolah. Di sinilah AI bekerja."*
 
@@ -107,7 +107,7 @@ Urutan dan kalimat pengiringnya:
 1. **Peta (20 detik).** Tunjukkan marker berwarna: hijau sepi, kuning sedang, merah ramai. Geser kartu di bawah, kamera ikut pindah. Ketuk **Kantin Biologi** → Detail.
    *"Ini grafik prediksi AI untuk hari ini. Aplikasi juga menyarankan jam terbaik untuk datang."*
 2. **Kontribusi (70 detik).** Ketuk "Kontribusi data sekarang" → nyalakan toggle.
-   *"Sekarang tiga sensor HP ini aktif: lokasi, gerakan, dan desibel."* Tunggu sekitar 10 detik sampai kartu Prediksi AI muncul. Ajak audiens bersuara atau bertepuk agar desibel naik dan prediksinya berubah. Kirim data, lalu buka tab Tempat: skornya berubah.
+   *"Sekarang sensor HP ini aktif: lokasi, gerakan, desibel, dan proximity."* Tunggu sekitar 10 detik sampai kartu Prediksi AI muncul. Ajak audiens bersuara atau bertepuk agar desibel naik dan prediksinya berubah. Kirim data, lalu buka tab Tempat: skornya berubah.
 3. **Asisten (40 detik).** Ketuk "Kantin mana yang paling lega?", lalu ketik "Lobby Tower 2 sepi nggak jam 8 malam?". Setelah itu nyalakan mode pesawat dan bertanya lagi.
    *"Tanpa internet pun asisten tetap menjawab, dengan label Mode offline."*
 4. **Dark mode + Profil (20 detik).** Tunjukkan bagian "AI di ANTRIAN-LIVE" di Profil: ketiga AI beserta angkanya.
@@ -147,7 +147,7 @@ Urutan dan kalimat pengiringnya:
 | Bagaimana kalau ada yang mengirim data palsu? | Filter anomali menolak data janggal, termasuk yang jauh berbeda dari sampel lain di tempat yang sama. Ke depan bisa ditambah batas per perangkat. |
 | Apa bedanya dengan Google Maps? | Google memakai rata-rata historis untuk tempat besar. Kami memakai data saat ini dari pengguna di lokasi, untuk fasilitas kampus yang kecil. |
 | Gemini mengarang jawaban? | Tidak. Gemini hanya menerima data JSON dari model kami dan diberi instruksi untuk menjawab hanya dari data itu. Kalau gagal atau offline, otomatis beralih ke aturan. |
-| Materi kuliah apa yang dipakai? | Jetpack Compose, Navigation, ViewModel + StateFlow, sensor (GPS, accelerometer, mikrofon), izin runtime, peta OSM, koneksi jaringan, dark mode. |
+| Materi kuliah apa yang dipakai? | Jetpack Compose, Navigation, ViewModel + StateFlow, sensor (GPS, accelerometer, mikrofon, proximity), izin runtime, peta OSM, koneksi jaringan, dark mode. |
 
 **Kalau tidak tahu jawabannya:** *"Pertanyaan bagus, itu belum kami uji. Dugaan saya …, dan itu masuk rencana pengembangan."* Jujur lebih baik daripada mengarang.
 

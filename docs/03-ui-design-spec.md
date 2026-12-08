@@ -29,7 +29,7 @@ Setiap hasil model ditandai label kecil "Prediksi AI" dan menampilkan keyakinan 
 **Peta (Home).** Peta penuh. Atas: pill "● ANTRIAN-LIVE keramaian sekarang" + chip kategori. Bawah: carousel `PlaceCard` (lebar 300dp). Marker berwarna sesuai level. Ketuk marker → kartu terkait terpilih; ketuk info window → detail.
 **Tempat.** Judul besar, search pill, chip kategori, daftar kartu urut paling sepi. Kosong: `EmptyState`.
 **Detail.** Hero gradient (warna level, 22%) → nama, kategori, jam; `CrowdGauge` + badge + jumlah kontributor + "diperbarui X mnt lalu". Kartu "Prediksi hari ini" (`ForecastChart`, jam sekarang menonjol). Kartu hijau-teal "Waktu terbaik berkunjung". Tombol utama "Kontribusi data sekarang".
-**Kontribusi.** Kartu toggle (primaryContainer) → 3 `SensorTile` (GPS, Accelerometer, Mikrofon; aktif = ikon berwarna) → kartu "Prediksi AI" live (level, keyakinan, alasan, status anomali) → chip "Mode demo" → kartu privasi (ikon gembok) → tombol kirim → konfirmasi terkirim. Bagian "Rekam data latih" (pilih label, jumlah jendela terekam, ekspor CSV).
+**Kontribusi.** Kartu toggle (primaryContainer) → 4 `SensorTile` (GPS, Accelerometer, Mikrofon, Proximity; aktif = ikon berwarna) → kartu "Prediksi AI" live (level, keyakinan, alasan, status anomali) → chip "Mode demo" → kartu privasi (ikon gembok) → tombol kirim → konfirmasi terkirim. Bagian "Rekam data latih" (pilih label, jumlah jendela terekam, ekspor CSV).
 **Asisten.** Bubble chat (user: primary, asisten: surface), chip saran pertanyaan, input pill, indikator mengetik, penanda kecil "Gemini" / "Mode offline".
 **Profil.** Pengaturan tema; poin dan leaderboard opsional (M7).
 

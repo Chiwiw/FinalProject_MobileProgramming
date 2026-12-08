@@ -40,6 +40,7 @@ data class ContributeUiState(
     val gpsError: String? = null,
     val motionError: String? = null,
     val micError: String? = null,
+    val proximityError: String? = null,
     // Jendela fitur -> filter anomali -> model AI (M2)
     val windowProgress: Float = 0f,
     val lastWindow: WindowFeatures? = null,
@@ -71,6 +72,8 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
     // Buffer jendela berjalan. Semua collector berjalan di Main, jadi tidak perlu sinkronisasi.
     private val dbBuffer = ArrayList<Float>()
     private val motionBuffer = ArrayList<MotionReading>()
+    /** Status proximity dicuplik tiap 250 ms (sensor hanya melapor saat berubah). */
+    private val proximityBuffer = ArrayList<Boolean>()
 
     private val anomalyFilter = AnomalyFilter()
 
@@ -84,11 +87,13 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
         if (job != null) return
         dbBuffer.clear()
         motionBuffer.clear()
+        proximityBuffer.clear()
         _state.update {
             it.copy(
                 sampling = true,
                 locationEnabled = c.locationTracker.isLocationEnabled(),
-                gpsError = null, motionError = null, micError = null,
+                gpsError = null, motionError = null, micError = null, proximityError = null,
+                snapshot = it.snapshot.copy(proximityCovered = null),
                 windowProgress = 0f,
                 prediction = null, lastRejection = null, acceptedWindows = 0, rejectedWindows = 0,
             )
@@ -118,6 +123,11 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
                         _state.update { it.copy(snapshot = it.snapshot.copy(noiseDb = db)) }
                     }
             }
+            launch {
+                c.proximityDetector.covered()
+                    .catch { e -> _state.update { it.copy(proximityError = e.message ?: "Sensor proximity tidak tersedia") } }
+                    .collect { covered -> _state.update { it.copy(snapshot = it.snapshot.copy(proximityCovered = covered)) } }
+            }
             launch { runWindows() }
         }
     }
@@ -127,6 +137,7 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
         job = null
         dbBuffer.clear()
         motionBuffer.clear()
+        proximityBuffer.clear()
         _state.update { it.copy(sampling = false, recording = false, windowProgress = 0f) }
     }
 
@@ -217,13 +228,17 @@ class ContributeViewModel(private val c: AppContainer) : ViewModel() {
             delay(250)
             val now = System.currentTimeMillis()
             val elapsed = now - windowStart
+            _state.value.snapshot.proximityCovered?.let { proximityBuffer.add(it) }
             if (elapsed < FeatureExtractor.WINDOW_MS) {
                 _state.update { it.copy(windowProgress = elapsed.toFloat() / FeatureExtractor.WINDOW_MS) }
                 continue
             }
-            val features = FeatureExtractor.extract(dbBuffer.toList(), motionBuffer.toList(), _state.value.snapshot.accuracyM, now)
+            val features = FeatureExtractor.extract(
+                dbBuffer.toList(), motionBuffer.toList(), _state.value.snapshot.accuracyM, now, proximityBuffer.toList(),
+            )
             dbBuffer.clear()
             motionBuffer.clear()
+            proximityBuffer.clear()
             windowStart = now
             _state.update { it.copy(windowProgress = 0f, lastWindow = features ?: it.lastWindow) }
             if (features != null) classify(features)

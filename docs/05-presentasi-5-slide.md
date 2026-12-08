@@ -7,14 +7,14 @@ Angka di slide: akurasi klasifikasi 87,1% vs aturan 74,5% (263 jendela uji); MAE
 Yang masih harus diisi: angka survei di slide 1 (`[__ dari __]`).
 
 1. **Masalah dan latar belakang.** Keramaian tak terduga di kantin/perpus/lobi gedung/parkir; popular times Google tidak cukup. Tambah 1 angka (survei kecil 10–20 teman).
-2. **Solusi dan 3 sensor.** Peta keramaian live, kontribusi pasif. Tabel GPS/Accelerometer/Mikrofon dan fungsinya. Tekankan privasi: hanya dB. 2–3 screenshot.
+2. **Solusi, GPS + 3 sensor.** Peta keramaian live, kontribusi pasif. Tabel GPS/Accelerometer/Mikrofon/Proximity dan fungsinya. Tekankan privasi: hanya dB. 2–3 screenshot.
 3. **Pipeline AI.** Diagram: sensor → fitur → filter anomali → model klasifikasi → skor → model prediksi per jam → asisten Gemini. Sebutkan data latih (jumlah jendela, tempat, label).
 4. **Hasil AI.** Akurasi + confusion matrix klasifikasi vs baseline aturan; MAE prediksi vs baseline profil jam; contoh jawaban asisten. Jujur soal data sintetis.
 5. **Demo, dampak, dan pengembangan lanjutan.** Dampak (hemat waktu, kurangi penumpukan), rencana: Firebase multi-perangkat, lebih banyak data, lebih banyak kampus.
 
 ## Skrip demo 3 menit
 1. (20 dtk) Buka Peta: marker berwarna, ketuk Kantin Biologi → detail + grafik prediksi AI + waktu terbaik.
-2. (70 dtk) Layar Kontribusi di HP nyata: nyalakan toggle, 3 sensor berubah, kartu "Prediksi AI" berubah saat ditepuk/berisik, tunjukkan sampel ditolak filter anomali, kirim data, skor tempat berubah.
+2. (70 dtk) Layar Kontribusi di HP nyata: nyalakan toggle, semua sensor berubah, tutup sensor proximity dengan tangan untuk menunjukkan data ditolak, kartu "Prediksi AI" berubah saat ditepuk/berisik, tunjukkan sampel ditolak filter anomali, kirim data, skor tempat berubah.
 3. (40 dtk) Asisten: "Lobby Tower 2 sepi nggak jam 2 nanti?" (jawaban dari prediksi model). Matikan internet → fallback tetap menjawab.
 4. (20 dtk) Dark mode.
 5. (30 dtk) Penutup: angka akurasi, dampak, rencana.

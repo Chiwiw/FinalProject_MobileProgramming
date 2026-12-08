@@ -19,6 +19,8 @@ data class WindowFeatures(
     val gpsAccuracyM: Float?,
     val dbReadings: Int,
     val endMs: Long,
+    /** Porsi waktu jendela saat sensor proximity tertutup (0..1). Hanya dipakai filter anomali, bukan fitur model. */
+    val coveredRatio: Float = 0f,
 )
 
 object FeatureExtractor {
@@ -31,6 +33,8 @@ object FeatureExtractor {
         motion: List<MotionReading>,
         gpsAccuracyM: Float?,
         endMs: Long,
+        /** Status proximity yang dicuplik berkala sepanjang jendela (true = tertutup). */
+        proximity: List<Boolean> = emptyList(),
     ): WindowFeatures? {
         if (db.size < MIN_DB_READINGS) return null
         val mean = db.average()
@@ -49,6 +53,7 @@ object FeatureExtractor {
             gpsAccuracyM = gpsAccuracyM,
             dbReadings = db.size,
             endMs = endMs,
+            coveredRatio = if (proximity.isEmpty()) 0f else proximity.count { it }.toFloat() / proximity.size,
         )
     }
 }

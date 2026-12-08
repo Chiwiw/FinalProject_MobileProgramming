@@ -12,6 +12,7 @@ Daftar umum materi Pemrograman Mobile yang ditunjukkan oleh aplikasi (tidak mema
 | Sensor: GPS | Geofence tempat | M1 | [ ] |
 | Sensor: Accelerometer | Deteksi aktivitas | M1 | [ ] |
 | Sensor: Mikrofon | Level dB | M1 | [ ] |
+| Sensor: Proximity | Deteksi HP di saku (filter anomali) | M1 | [ ] |
 | Penyimpanan file | Perekam data berlabel (CSV) + ekspor | M1 | [ ] |
 | Peta (OpenStreetMap / osmdroid) | Peta + marker berwarna | M0, M5 | [ ] |
 | AI on-device | Klasifikasi keramaian, filter anomali, prediksi per jam | M2–M3 | [ ] |

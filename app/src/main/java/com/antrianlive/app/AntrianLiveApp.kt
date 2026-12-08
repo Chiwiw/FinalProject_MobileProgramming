@@ -18,6 +18,7 @@ import com.antrianlive.app.data.TrainingDataStore
 import com.antrianlive.app.sensor.LocationTracker
 import com.antrianlive.app.sensor.MotionActivityDetector
 import com.antrianlive.app.sensor.NoiseLevelMeter
+import com.antrianlive.app.sensor.ProximityDetector
 import org.osmdroid.config.Configuration
 import java.io.File
 
@@ -65,6 +66,7 @@ class AppContainer(context: Context) {
     val locationTracker = LocationTracker(appContext)
     val motionDetector = MotionActivityDetector(appContext)
     val noiseMeter = NoiseLevelMeter()
+    val proximityDetector = ProximityDetector(appContext)
 
     /** AI 1 (M2): model klasifikasi keramaian dari assets, dengan cadangan aturan jika gagal dimuat. */
     val crowdClassifier: CrowdClassifier by lazy { CrowdClassifierLoader.load(appContext) }

@@ -76,6 +76,8 @@ data class SensorSnapshot(
     /** Variansi magnitudo percepatan (m/s²)² pada jendela ~2 detik terakhir. */
     val accelVariance: Float? = null,
     val noiseDb: Float? = null,
+    /** Sensor proximity: true = layar atas tertutup (HP di saku/tas). null = belum ada bacaan. */
+    val proximityCovered: Boolean? = null,
 )
 
 /** Hasil satu jendela accelerometer (~2 detik). */
