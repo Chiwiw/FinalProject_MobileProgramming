@@ -15,6 +15,84 @@ Cek keramaian kantin, perpustakaan, lobi, dan parkiran kampus sebelum berangkat.
 
 > Catatan: model saat ini dilatih dengan **data simulasi** berlabel sama (lihat `ml/`). Angka di atas membuktikan alur AI-nya bekerja; untuk akurasi dunia nyata, latih ulang dengan rekaman asli.
 
+## Bukti dan angka evaluasi AI
+
+Semua angka di bawah berasal dari skrip pelatihan yang bisa dijalankan ulang (`ml/train_*.py`). Hasilnya tersimpan di `ml/reports/` dan di metadata model (`app/src/main/assets/crowd_*.json`). Model dievaluasi pada data uji yang **tidak dipakai saat latihan**, lalu dibandingkan dengan cara lama (baseline).
+
+### AI 1 · Klasifikasi keramaian (Sepi / Sedang / Ramai)
+Regresi logistik multinomial, 5 fitur dari jendela sensor 10 detik: dB rata-rata, simpangan dB, dB puncak, dB persentil-90, dan variansi gerak.
+
+| Metode (data uji yang sama, 263 jendela) | Akurasi |
+|---|---|
+| Aturan manual lama (if-else `CrowdScoring`) | 74,5% |
+| Pohon keputusan (kedalaman 4) | 84,0% |
+| **Regresi logistik (dipakai di aplikasi)** | **87,1%** |
+| Regresi logistik, validasi silang 5-fold per sesi | 87,4% ± 2,2% |
+
+| Kelas | Precision | Recall | F1 | Jumlah data uji |
+|---|---|---|---|---|
+| Sepi | 0,887 | 0,969 | 0,926 | 97 |
+| Sedang | 0,804 | 0,854 | 0,828 | 96 |
+| Ramai | 0,964 | 0,757 | 0,848 | 70 |
+| **Rata-rata (macro)** | **0,885** | **0,860** | **0,867** | 263 |
+
+Confusion matrix (baris = label asli, kolom = prediksi):
+
+| Model AI | Sepi | Sedang | Ramai | | Aturan lama | Sepi | Sedang | Ramai |
+|---|---|---|---|---|---|---|---|---|
+| **Sepi** | **94** | 3 | 0 | | **Sepi** | **75** | 22 | 0 |
+| **Sedang** | 12 | **82** | 2 | | **Sedang** | 17 | **73** | 6 |
+| **Ramai** | 0 | 17 | **53** | | **Ramai** | 1 | 21 | **48** |
+
+- Model AI **tidak pernah** tertukar dua tingkat (Sepi ↔ Ramai = 0 kasus). Aturan lama masih punya 1 kasus.
+- Tebakan "Ramai" hampir selalu benar (precision 96%). Kesalahan terbanyak adalah Ramai yang terbaca Sedang, karena kedua kelas itu memang paling mirip.
+- Data: 1.080 jendela dari 180 sesi. **43 jendela ditolak filter anomali** sebelum latihan: 17 lonjakan suara sesaat, 14 HP di saku, 12 GPS tidak akurat, 6 dB di luar rentang. Sisanya dibagi 774 jendela untuk latih dan 263 untuk uji.
+- Data dibagi **per sesi rekaman**, bukan per baris. Jendela berurutan dari sesi yang sama tidak bisa muncul di latih dan uji sekaligus, jadi tidak ada kebocoran data.
+- Bobot model bisa dibaca, sehingga keputusannya bisa dijelaskan. dB rata-rata adalah pendorong terkuat (+2,17 ke Ramai, −2,02 ke Sepi), disusul dB persentil-90 dan dB puncak. Bobot ini juga yang dipakai aplikasi untuk menampilkan alasan prediksi.
+
+Grafik: [`ml/reports/confusion_matrix.png`](ml/reports/confusion_matrix.png) · laporan lengkap: [`ml/reports/classifier_report.md`](ml/reports/classifier_report.md)
+
+### AI 2 · Prediksi keramaian per jam
+Random Forest 30 pohon (fitur: jam, hari, akhir pekan, kategori tempat) ditambah koreksi skor terkini, φ = 0,53. Dilatih dengan data 56 hari dan diuji pada **14 hari terakhir** yang belum pernah dilihat model (split berdasarkan waktu).
+
+Galat rata-rata (MAE, skala skor 0–100, makin kecil makin baik) untuk tebakan 1–3 jam ke depan:
+
+| Metode | MAE rata-rata | +1 jam | +2 jam | +3 jam |
+|---|---|---|---|---|
+| Skor tetap (anggap keramaian tidak berubah) | 18,7 | 13,6 | 20,0 | 23,1 |
+| Profil rata-rata per jam (cara lama) | 10,6 | 10,6 | 10,6 | 10,7 |
+| Random Forest | 6,3 | 6,4 | 6,3 | 6,2 |
+| **Random Forest + koreksi skor terkini (dipakai)** | **5,9** | **5,5** | 6,1 | 6,2 |
+
+- Galatnya **44% lebih kecil** dibanding cara lama (10,6 → 5,9).
+- Koreksi skor terkini paling terasa untuk jam terdekat (+1 jam: 6,4 → 5,5).
+- φ tidak ditebak, melainkan dipelajari dari selisih *out-of-bag* data latih.
+
+Grafik: [`ml/reports/forecast_example.png`](ml/reports/forecast_example.png) · laporan lengkap: [`ml/reports/forecaster_report.md`](ml/reports/forecaster_report.md)
+
+### Bukti model di HP identik dengan model yang dievaluasi
+Setiap file model membawa *test vector*, yaitu input beserta output yang diharapkan dari Python. Saat aplikasi dibuka, model dijalankan pada vektor-vektor itu, dan kalau selisihnya > 0,0001 model ditolak lalu aplikasi beralih ke aturan cadangan. Log dari emulator (9 Des 2026):
+
+```
+I CrowdForecaster: Model dimuat (30 pohon), self-test OK (25 vektor, selisih maks 5.3e-05)
+I CrowdClassifier: Model dimuat, self-test OK (20 vektor, selisih maks 5.5e-09)
+```
+
+Selisih maksimum pada klasifikasi 0,0000000055 dan pada prediksi 0,000053 poin (skala 0–100). Artinya, hasil Kotlin sama dengan scikit-learn.
+
+### Bukti teknis lain
+| Bukti | Angka / keterangan | Lokasi |
+|---|---|---|
+| Ukuran model, jalan offline di HP | Klasifikasi **4 KB**, prediksi **334 KB** (JSON). Tanpa TFLite atau library ML | `app/src/main/assets/` |
+| Unit test logika prediksi | 4 test **lulus**: koreksi meluruh, skor basi/tutup diabaikan, jam buka, jam terbaik | `app/src/test/.../ForecastLogicTest.kt` (`./gradlew testDebugUnitTest`) |
+| Filter anomali, 7 aturan | Proximity tertutup ≥ 50%, dB < 20 / > 110, GPS > 50 m, lonjakan > 20 dB, HP di saku, pencilan z > 2,5. Aturan yang sama dipakai di Python dan Kotlin | `ai/AnomalyFilter.kt` ↔ `ml/common.py` |
+| Model bisa dilatih ulang | Satu perintah per model; data asli direkam dari layar Kontribusi (ekspor CSV) dengan format kolom yang sama | `ml/train_classifier.py`, `ml/train_forecaster.py` |
+| Asisten tidak mengarang angka | Gemini hanya diberi data dari kedua model (JSON) dengan instruksi "jawab HANYA dari DATA", temperature 0,3 | `ai/GeminiAssistant.kt`, `ai/AssistantContext.kt` |
+| Tahan gangguan | Gemini: beberapa model dicoba berurutan + 1× ulang, batas 30 detik, lalu mode offline. Model gagal dimuat → aturan cadangan, aplikasi tidak crash | `ai/AssistantClient.kt`, `ai/*Loader.kt` |
+| Privasi mikrofon | Hanya angka dB per 250 ms; buffer audio ditimpa dan dikosongkan, tidak pernah ditulis ke disk atau dikirim | `sensor/NoiseLevelMeter.kt` |
+
+> **Keterbatasan:** semua angka di atas berasal dari **data simulasi** (asumsi: Sepi ≈ 38 dB, Sedang ≈ 53 dB, Ramai ≈ 66 dB; ~4% label sengaja salah; ~3% data anomali). Angka ini membuktikan bahwa pipeline AI (pembersihan data → latih → evaluasi jujur → ekspor → verifikasi di HP) bekerja dan unggul dari baseline, **bukan** klaim akurasi di dunia nyata. Pipeline yang sama tinggal dijalankan ulang dengan rekaman asli.
+
 ## Cara menjalankan
 
 ### Yang dibutuhkan
