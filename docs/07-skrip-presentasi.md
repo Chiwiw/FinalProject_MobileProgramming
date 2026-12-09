@@ -2,43 +2,39 @@
 
 Skrip ini untuk **dipahami, bukan dihafal kata per kata**. Tiap slide punya satu *pesan inti*. Kalau pesan inti itu tersampaikan, slide tersebut berhasil, apa pun kata-kata yang kamu pakai.
 
-Deck: `ANTRIAN-LIVE - Presentasi.pptx` (15 slide, memakai template PPT dari dosen).
+Deck: `ANTRIAN-LIVE - Presentasi.pptx` (11 slide). Cover dan penutup memakai template ITS. Slide isi disusun ulang mengikuti **tiga hal yang dinilai: background, UI/UX, dan kecanggihan aplikasi**. Label kecil di atas judul tiap slide (BACKGROUND, UI/UX, KECANGGIHAN) menunjukkan bagian mana yang sedang dibahas.
 
 ---
 
 ## Benang merah (ingat ini kalau semua yang lain lupa)
 
-> **"Kita selalu baru tahu tempat itu ramai setelah sampai. ANTRIAN-LIVE memberi tahu lebih dulu, memakai peta, tiga sensor HP, dan AI yang kami latih sendiri."**
+> **"Kita selalu baru tahu tempat itu ramai setelah sampai. ANTRIAN-LIVE memberi tahu lebih dulu, memakai GPS, tiga sensor HP, dan AI yang kami latih sendiri."**
 
-Satu cerita, lima babak (sama dengan urutan daftar isi template):
+Satu cerita, tiga babak (sama dengan aspek penilaian):
 
-1. **Masalah** (slide 1–3): datang ke tempat yang ternyata penuh.
-2. **Sensor** (slide 4–8): Maps + accelerometer, mikrofon, proximity. Tiap sensor punya tugas jelas.
-3. **Kode dan AI** (slide 9–11): dari angka sensor sampai tebakan Sepi/Sedang/Ramai.
-4. **Tampilan** (slide 12–13): rapi, konsisten, ada mode gelap.
-5. **Demo dan penutup** (slide 14–15): tunjukkan langsung, lalu tutup.
+1. **Background** (slide 2–3): masalahnya nyata, dan solusinya sederhana untuk pengguna.
+2. **UI/UX** (slide 4–5): aplikasinya rapi, konsisten, dan AI-nya terlihat.
+3. **Kecanggihan** (slide 6–9): sensor, dua model AI buatan sendiri, filter anomali, dan asisten Gemini.
+
+Lalu **demo** (slide 10) dan **penutup** (slide 11).
 
 ## Pembagian waktu (±10 menit + tanya jawab)
 
 | Slide | Waktu | Catatan |
 |---|---|---|
-| 1 · Judul | 15 detik | Sebut nama aplikasi dan kelompok |
-| 2 · Daftar isi | 15 detik | Jangan dibaca satu per satu |
-| 3 · Background | 45 detik | Bangun rasa "iya, aku juga pernah" |
-| 4 · Maps + 3 Sensor | 30 detik | Peta jalan bagian sensor |
-| 5 · Maps | 45 detik | GPS = geofence |
-| 6 · Accelerometer | 40 detik | Diam / mengantre / berjalan |
-| 7 · Mikrofon | 40 detik | **Privasi**: tegaskan tidak merekam |
-| 8 · Proximity | 45 detik | Sensor ini menjaga kualitas data AI |
-| 9 · Code | 45 detik | Proximity → filter anomali |
-| 10 · Code 2 | 45 detik | Satu kalimat per sensor |
-| 11 · Code 3 · AI | 1,5 menit | **Bagian terpenting untuk nilai AI** |
-| 12 · UI/UX | 30 detik | Tiga poin saja |
-| 13 · Tampilan Aplikasi | 20 detik | Biarkan gambar yang bicara |
-| 14 · Demo Fungsi | 3 menit | Lihat bagian Demo |
-| 15 · Terima kasih | 20 detik | Tutup dengan kalimat kunci |
+| 1 · Judul | 15 detik | Nama aplikasi dan anggota |
+| 2 · Background | 1 menit | Bangun rasa "iya, aku juga pernah" |
+| 3 · Solusi | 45 detik | Tiga langkah, satu kalimat per langkah |
+| 4 · UI/UX: lima layar | 40 detik | Biarkan gambar yang bicara |
+| 5 · UI/UX: prinsip desain | 45 detik | Empat poin, tunjuk HP terang vs gelap |
+| 6 · Sensor | 1 menit | Satu kalimat per sensor |
+| 7 · AI | 1,5 menit | **Bagian terpenting untuk nilai kecanggihan** |
+| 8 · Keandalan | 45 detik | Tunjuk kotak merah "ditolak" |
+| 9 · Asisten | 40 detik | Gemini tidak mengarang angka |
+| 10 · Demo | 3 menit | Lihat bagian Demo |
+| 11 · Terima kasih | 20 detik | Tutup dengan kalimat kunci |
 
-Kalau waktunya lebih pendek, singkat slide 2, 4, 10, dan 12. **Jangan memotong slide 8 dan 11**: di sanalah sensor keempat dan nilai AI-nya.
+Kalau waktunya lebih pendek, singkat slide 3, 4, dan 9. **Jangan memotong slide 2, 5, dan 7**: masing-masing mewakili satu aspek penilaian.
 
 ---
 
@@ -46,19 +42,11 @@ Kalau waktunya lebih pendek, singkat slide 2, 4, 10, dan 12. **Jangan memotong s
 
 **Pesan inti:** perkenalan singkat, langsung ke inti.
 
-*"Selamat pagi/siang. Kami kelompok [nama kelompok], membawakan ANTRIAN-LIVE: aplikasi yang memprediksi keramaian tempat umum memakai sensor HP dan AI."*
+*"Selamat pagi/siang. Kami Dimas, Daniswara, dan Hanif, membawakan ANTRIAN-LIVE: aplikasi yang memprediksi keramaian tempat umum memakai sensor HP dan AI."*
 
 ---
 
-## Slide 2 · Daftar isi
-
-**Pesan inti:** audiens tahu arah presentasi.
-
-*"Kami akan mulai dari latar belakang, lalu sensor yang dipakai dan fungsinya, kodenya, tampilan aplikasi, dan terakhir demo langsung."* Langsung lanjut, jangan membaca keenam poin.
-
----
-
-## Slide 3 · Background Aplikasi
+## Slide 2 · Background: "Baru tahu ramai setelah sampai"
 
 **Pesan inti:** semua orang pernah kecele datang ke tempat yang penuh, dan fasilitas kampus belum dipantau siapa pun.
 
@@ -66,139 +54,108 @@ Kalau waktunya lebih pendek, singkat slide 2, 4, 10, dan 12. **Jangan memotong s
 - Pertanyaan: *"Siapa di sini yang pernah jalan ke kantin, sampai sana antreannya panjang, lalu balik lagi?"* Tunggu sebentar.
 - Cerita singkat: *"Minggu lalu saya ke perpustakaan mau belajar, ternyata semua kursi penuh. Lima belas menit terbuang hanya untuk jalan."*
 
-**Poin bicara:**
-- Contoh dekat: kantin saat istirahat, perpustakaan menjelang ujian, parkiran motor pagi hari.
-- Google Maps punya "jam sibuk", tapi itu rata-rata untuk tempat besar. Kantin jurusan atau parkiran motor tidak dipantau.
-- Solusi kami: HP pengunjung yang sedang ada di tempat itu menjadi sensornya, anonim, lalu AI memprediksi jam paling lega.
+**Poin bicara (ikuti urutan slide):**
+- Kiri, tiga contoh dekat: kantin saat jam istirahat, perpustakaan menjelang ujian, parkir motor pagi hari.
+- Kartu putih, kenapa belum terpecahkan: Google Maps punya "jam sibuk", tapi itu rata-rata historis untuk tempat besar. Kantin jurusan atau parkiran motor tidak dipantau siapa pun, apalagi kondisinya *saat ini*.
+- Kartu kuning, ide kami: *"HP orang yang sedang ada di lokasi menjadi sensornya, lalu AI menghitung keramaiannya."*
 
-**Transisi:** *"Supaya HP bisa 'merasakan' keramaian, kami memakai satu peta dan tiga sensor."*
-
----
-
-## Slide 4 · Maps + 3 Sensor
-
-**Pesan inti:** satu kalimat untuk tiap sensor. Ini peta jalan untuk empat slide berikutnya.
-
-*"Maps dan GPS tahu kamu sedang di tempat mana. Accelerometer tahu kamu diam, mengantre, atau berjalan. Mikrofon mengukur seberapa bising, tanpa merekam. Proximity tahu HP-mu sedang di saku, supaya datanya tidak dipakai."*
-
-**Transisi:** *"Kita bahas satu per satu, mulai dari peta."*
+**Transisi:** *"Bagi pengguna, caranya cukup tiga langkah."*
 
 ---
 
-## Slide 5 · Maps
+## Slide 3 · Solusi: "Cek keramaian sebelum berangkat"
 
-**Pesan inti:** GPS menentukan *tempat mana* yang sedang diukur.
+**Pesan inti:** data datang dari pengunjung di lokasi, AI-nya jalan di HP, hasilnya bisa dilihat semua orang.
 
-**Poin bicara:**
-- Peta memakai OpenStreetMap (osmdroid), gratis dan tanpa API key. Warna marker = tingkat keramaian: hijau sepi, kuning sedang, merah ramai.
-- **Geofence**: tiap tempat punya radius 50–80 m. Kalau posisi GPS pengguna masuk radius itu, data sensornya otomatis dihitung untuk tempat tersebut. Pengguna tidak perlu memilih manual.
-- Privasi: lokasi hanya dibaca saat tombol "Bagikan kondisi sekitar" aktif, dan berhenti otomatis saat keluar layar.
+Satu kalimat per langkah:
+1. *"Pengunjung yang sedang di lokasi cukup menyalakan satu tombol, Bagikan kondisi sekitar. GPS dan tiga sensor membaca sekitar secara anonim."*
+2. *"AI di HP menilai tiap 10 detik: Sepi, Sedang, atau Ramai, lengkap dengan persen yakin."*
+3. *"Hasilnya muncul untuk semua orang: peta berwarna, jam paling lega hari ini, dan asisten untuk bertanya."*
 
-**Transisi:** *"Tahu tempatnya saja belum cukup. Kita juga perlu tahu apa yang sedang dilakukan orang di situ."*
+Tunjuk dua HP di kanan: peta dan daftar tempat yang diurutkan dari yang paling sepi.
 
----
-
-## Slide 6 · Sensor 2 · Accelerometer
-
-**Pesan inti:** pola gerak HP membedakan orang diam, mengantre, dan berjalan.
-
-**Poin bicara:**
-- Accelerometer membaca percepatan 3 sumbu. Tiap 2 detik dihitung **variansi** besarnya, yaitu seberapa banyak HP bergoyang.
-- Variansi kecil = diam. Sedang = mengantre, karena orang mengantre maju sedikit-sedikit. Besar = berjalan.
-- Tunjuk dua kartu di slide: *"Kiri saat HP diam, variansi 0. Kanan saat berjalan, variansi 7,6."* Keduanya hasil tes asli di emulator.
-- Nilai variansi ini juga menjadi salah satu input model AI.
-
-**Transisi:** *"Sensor ketiga yang paling langsung berhubungan dengan keramaian: suara."*
+**Transisi:** *"Sekarang kita lihat tampilannya."*
 
 ---
 
-## Slide 7 · Sensor 3 · Mikrofon
+## Slide 4 · UI/UX: "Lima layar, satu alur yang jelas"
 
-**Pesan inti:** tempat ramai lebih bising, dan kami hanya mengambil angkanya, bukan suaranya.
+**Pesan inti:** biarkan gambarnya bicara, cukup sebut alurnya.
 
-**Poin bicara:**
-- **Privasi dulu** (katakan dengan tegas, karena pasti ditanya): *"Suara tidak pernah direkam. Aplikasi hanya membaca satu angka, yaitu desibel. Audio langsung dibuang dari memori, tidak disimpan dan tidak dikirim."*
-- Cara kerjanya: tiap 250 ms dihitung kekuatan sinyal (RMS), lalu diubah ke desibel.
-- Tiap 10 detik diringkas menjadi rata-rata, simpangan, puncak, dan persentil 90. Angka-angka ini fitur utama model AI.
-
-**Transisi:** *"Tapi ada masalah: kalau HP ada di saku, mikrofonnya teredam dan angkanya jadi menipu. Di sinilah sensor keempat masuk."*
+*"Alurnya: buka Peta, warna titik langsung menunjukkan keramaian. Tab Tempat mengurutkan dari yang paling sepi. Ketuk satu tempat, Detail menampilkan grafik prediksi AI per jam dan waktu terbaik berkunjung. Kontribusi menampilkan empat sensor yang terbaca langsung. Asisten bisa ditanya pakai bahasa santai."*
 
 ---
 
-## Slide 8 · Sensor 4 · Proximity
+## Slide 5 · UI/UX: "Rapi, konsisten, dan AI selalu terlihat"
 
-**Pesan inti:** proximity bukan tempelan. Ia **menjaga kualitas data yang masuk ke AI**.
+**Pesan inti:** aplikasinya bukan sekadar jalan, tapi dirancang dengan aturan desain yang jelas.
 
-**Poin bicara:**
-- Proximity adalah sensor jarak di atas layar, yang biasanya mematikan layar saat kita menelepon.
-- Kalau tertutup (HP di saku atau tas), mikrofon teredam, jadi dB-nya rendah padahal tempatnya mungkin ramai.
-- Status proximity dicuplik tiap 250 ms. Kalau lebih dari separuh jendela 10 detik HP tertutup, **filter anomali menolak data itu sebelum masuk model**, dan aplikasi menampilkan alasannya.
-- Tunjuk tangkapan layar di kanan: *"Ini hasil tes asli: proximity Tertutup, dan kotak merah menunjukkan data ditolak dengan alasan HP tertutup."*
+Sebut empat poin di slide:
+- **Satu bahasa warna:** hijau sepi, kuning sedang, merah ramai. Sama di peta, daftar, grafik, dan lencana, jadi pengguna tidak perlu belajar ulang.
+- **AI tidak disembunyikan:** setiap hasil AI ditandai ikon kilau, lengkap dengan alasan (misalnya "suara tenang, rata-rata 36 dB") dan nama modelnya.
+- **Mode terang dan gelap:** tunjuk dua HP di kanan. *"Layar yang sama, warna keramaiannya tetap terbaca."* Semua warna berasal dari satu tema Material 3.
+- **Ramah untuk semua:** bahasa santai, tombol minimal 48 dp, label untuk pembaca layar, dan setiap layar punya tampilan saat memuat, kosong, dan error.
 
-**Transisi:** *"Sekarang kita lihat bagaimana semua ini ditulis di kode."*
-
----
-
-## Slide 9 · Code
-
-**Pesan inti:** setiap sensor dibungkus rapi sebagai Kotlin Flow, lalu digabung dan diperiksa sebelum masuk AI.
-
-**Poin bicara:**
-- Semua sensor berbentuk **Flow**: aliran data yang otomatis berhenti saat layar ditutup (hemat baterai dan menjaga privasi).
-- Tunjuk kode kiri atas: *"ProximityDetector mendaftarkan listener sensor proximity dan mengirim true saat ada benda di dekat layar."*
-- Tunjuk bagian bawah kode: *"Di AnomalyFilter cukup satu aturan: kalau setengah jendela tertutup, tolak."*
-- ViewModel menggabungkan keempat sensor tiap 10 detik menjadi satu "jendela fitur".
+**Transisi:** *"Itu tampilannya. Sekarang yang di balik layar: kecanggihannya, mulai dari sensor."*
 
 ---
 
-## Slide 10 · Code 2 · Dari Sensor ke Fitur
+## Slide 6 · Kecanggihan · Sensor: "GPS + 3 sensor, dibaca bersamaan"
 
-**Pesan inti:** satu kalimat untuk tiap kotak kode. Jangan membaca kodenya baris per baris.
+**Pesan inti:** tiap sensor punya tugas jelas, dan semuanya digabung jadi satu input AI.
 
-- **GPS:** *"Jarak ke tiap tempat dihitung, tempat terdekat yang radiusnya mencakup pengguna dipilih."*
-- **Accelerometer:** *"Hitung besar percepatan, lalu variansinya. Ambang 0,05 dan 1,5 memisahkan diam, mengantre, berjalan."*
-- **Mikrofon:** *"Kuadratkan sampel, ambil akarnya, ubah ke desibel dengan 20 log10. Buffer lalu dikosongkan."*
+Satu kalimat per kartu:
+- **GPS:** *"Tiap tempat punya radius 50 sampai 80 meter. Begitu kita masuk radius itu, aplikasi otomatis tahu kita di tempat mana."*
+- **Accelerometer:** *"Dari seberapa banyak HP bergoyang tiap 2 detik, aplikasi tahu kita diam, mengantre, atau berjalan."*
+- **Mikrofon:** tegaskan privasinya. *"Kami hanya membaca angka desibel, suara tidak pernah direkam."* Tiap 250 ms dihitung, lalu diringkas jadi rata-rata, puncak, dan persentil 90.
+- **Proximity:** *"Kalau HP di saku, mikrofonnya teredam dan angkanya menipu. Proximity mendeteksi itu, jadi datanya ditolak sebelum masuk AI."*
 
-**Transisi:** *"Angka-angka ini belum berarti apa-apa sampai diolah AI."*
+Tunjuk pita biru di bawah: *"Semua sensor ditulis sebagai Kotlin Flow, digabung tiap 10 detik jadi satu jendela fitur untuk AI."* Tunjuk HP di kanan: ini layar Kontribusi dengan keempat sensor menyala.
 
 ---
 
-## Slide 11 · Code 3 · AI di ANTRIAN-LIVE
+## Slide 7 · Kecanggihan · AI: "Tiga lapis AI, dua kami latih sendiri"
 
-**Pesan inti:** ini bukan sekadar aplikasi yang memanggil API AI. **Dua model kami latih sendiri** dan berjalan langsung di HP, lalu Gemini merangkai jawabannya.
+**Pesan inti:** ini bukan aplikasi yang sekadar memanggil API AI. **Dua model kami latih sendiri** dan berjalan langsung di HP, lalu Gemini merangkai jawabannya.
 
 **Ceritakan seperti satu alur:**
-*"Setiap 10 detik, fitur sensor yang lolos filter masuk ke AI pertama. AI kedua memperkirakan keramaian jam-jam berikutnya. Gemini menjawab pertanyaan pengguna memakai hasil keduanya."*
+*"Tiap 10 detik, fitur sensor masuk ke AI pertama yang menebak keramaian saat ini. AI kedua memperkirakan keramaian jam-jam berikutnya. Gemini menjawab pertanyaan pengguna memakai hasil keduanya."*
 
-**Per kotak:**
-1. **Klasifikasi (regresi logistik):** dilatih di Python dengan scikit-learn, bobotnya diekspor ke JSON, lalu dihitung di HP dengan Kotlin murni tanpa library ML. Hasilnya Sepi/Sedang/Ramai plus persentase keyakinan. **Akurasi uji 87%**, sedangkan aturan if-else manual hanya 75%.
-2. **Prediksi per jam (Random Forest):** belajar pola jam, hari, dan jenis tempat, misalnya kantin ramai jam 12 dan perpustakaan ramai sore. Prediksinya dikoreksi dengan skor terkini. **Rata-rata meleset 6 poin** dari skala 100, cara rata-rata biasa 11 poin.
-3. **Asisten Gemini:** *"Gemini tidak mengarang angka. Ia hanya menerima data dari dua model kami."* Tanpa internet, asisten tetap menjawab dengan aturan offline.
+**Per kartu (sebut angka besarnya):**
+1. **87%**: klasifikasi dengan regresi logistik dari 5 fitur sensor (rata-rata, simpangan, puncak, dan persentil 90 level dB, ditambah gerakan). Aturan if-else biasa hanya 75%.
+2. **±6**: Random Forest 30 pohon memprediksi skor keramaian per jam dari pola jam, hari, dan jenis tempat, lalu dikoreksi dengan skor terkini. Rata-rata hanya meleset 6 poin dari skala 100, cara rata-rata biasa meleset 11.
+3. **2 jalur**: online lewat Gemini, offline tetap menjawab dengan aturan.
+
+Tunjuk pita kuning: *"Model dilatih di Python dengan scikit-learn, bobotnya diekspor ke JSON, lalu dihitung di HP dengan Kotlin murni. Tanpa library ML dan tanpa internet."*
 
 **Kejujuran soal data** (sampaikan dengan percaya diri): *"Saat ini model dilatih dengan data simulasi berlabel. Aplikasi sudah punya perekam data latih yang bisa diekspor ke CSV, jadi begitu data asli terkumpul, model tinggal dilatih ulang tanpa mengubah aplikasi."*
 
 ---
 
-## Slide 12 · UI/UX
+## Slide 8 · Kecanggihan · Keandalan: "AI yang tahu kapan data tidak bisa dipercaya"
 
-**Pesan inti:** aplikasinya rapi dan konsisten, bukan sekadar jalan.
+**Pesan inti:** AI yang bagus bukan cuma menebak, tapi juga tahu kapan tidak boleh menebak.
 
-Sebut tiga poin di slide:
-- **Konsisten:** komponen yang sama dipakai di semua layar, dan warna keramaian selalu hijau-kuning-merah.
-- **Mode gelap:** mengikuti pengaturan HP, kontras tetap terbaca.
-- **Ramah:** Bahasa Indonesia santai, tombol minimal 48 dp, ikon punya keterangan untuk pembaca layar. Setiap layar juga punya tampilan saat memuat, kosong, dan error.
-
----
-
-## Slide 13 · Tampilan Aplikasi
-
-**Pesan inti:** biarkan gambarnya bicara.
-
-*"Ini lima layar utamanya: peta, kontribusi dengan empat sensor live, detail tempat dengan grafik prediksi AI, asisten Gemini, dan mode gelap. Semuanya akan saya tunjukkan langsung."*
+- **Filter anomali:** sebelum masuk model, tiap jendela 10 detik diperiksa: HP tertutup, lonjakan suara sesaat, akurasi GPS buruk, atau angka yang jauh berbeda dari pengguna lain di tempat yang sama. Yang janggal ditolak.
+- Tunjuk kotak merah di kanan: *"Ini hasil tes asli. Proximity tertutup, filter menolak datanya dan menulis alasannya."*
+- **Bisa dijelaskan:** tiap tebakan disertai persen yakin dan alasannya.
+- **Privasi:** mikrofon hanya angka dB, lokasi hanya dibaca saat tombol aktif, tanpa akun.
 
 ---
 
-## Slide 14 · Demo Fungsi (3 menit)
+## Slide 9 · Kecanggihan · Asisten: "Tanya keramaian pakai bahasa sehari-hari"
+
+**Pesan inti:** Gemini tidak mengarang angka.
+
+- *"Sebelum bertanya ke Gemini, aplikasi mengirim tiga hal: skor terkini tiap tempat, prediksi per jam dari Random Forest, dan jam buka. Gemini diperintahkan menjawab hanya dari data itu."*
+- Tunjuk HP di kiri: contoh jawaban asli untuk "Kantin mana yang paling lega?".
+- *"Kalau internet putus, asisten otomatis pindah ke jawaban berbasis aturan dengan label Mode offline. Demo tidak pernah macet."*
+
+**Transisi:** *"Langsung kita coba."*
+
+---
+
+## Slide 10 · Demo (3 menit)
 
 **Pesan inti:** satu tombol dinyalakan, sensor bekerja, AI menilai, peta berubah.
 
@@ -212,7 +169,7 @@ Sebut empat langkah di slide sekilas, lalu pindah ke HP. Urutan demo dan kalimat
    *"Data saat HP di saku otomatis ditolak, AI tidak tertipu."* Lepaskan tangan, lalu kirim data dan buka tab Tempat: skornya berubah.
 4. **Asisten (40 detik).** Ketuk "Kantin mana yang paling lega?". Setelah itu nyalakan mode pesawat dan bertanya lagi.
    *"Tanpa internet pun asisten tetap menjawab, dengan label Mode offline."*
-5. **Profil (10 detik).** Tunjukkan bagian "AI di ANTRIAN-LIVE": ketiga AI beserta angkanya. Kembali ke slide 15.
+5. **Profil (10 detik, opsional).** Tunjukkan bagian "AI di ANTRIAN-LIVE": ketiga AI beserta angkanya. Kembali ke slide 11.
 
 **Soal jam buka:** kantin tutup sore hari (Kantin Pusat 16.00, Kantin Biologi 17.00). Kalau demonya sore, pamerkan justru itu: *"Aplikasi tahu jam buka, jadi tempat yang tutup tidak disarankan."* Lobby Tower 2 buka 24 jam, jadi selalu aman untuk demo.
 
@@ -224,7 +181,7 @@ Sebut empat langkah di slide sekilas, lalu pindah ke HP. Urutan demo dan kalimat
 
 ---
 
-## Slide 15 · Terima kasih
+## Slide 11 · Terima kasih
 
 **Pesan inti:** aplikasinya sudah berjalan, dan arah pengembangannya jelas.
 
@@ -237,18 +194,20 @@ Sebut empat langkah di slide sekilas, lalu pindah ke HP. Urutan demo dan kalimat
 
 | Pertanyaan | Inti jawaban |
 |---|---|
-| Sensornya apa saja? | Maps/GPS ditambah tiga sensor: accelerometer, mikrofon, dan proximity. |
+| Sensornya apa saja? | GPS ditambah tiga sensor: accelerometer, mikrofon, dan proximity. |
 | Kenapa proximity? Bukannya tidak berhubungan dengan keramaian? | Proximity tidak mengukur keramaian, tapi menjaga agar data mikrofon tidak menipu. HP di saku membuat dB rendah, padahal tempatnya bisa ramai. Data seperti itu ditolak sebelum masuk AI. |
 | Seberapa akurat? | Klasifikasi 87% vs aturan manual 75%. Prediksi per jam meleset ±6 poin vs ±11 poin. Diuji pada data yang tidak dipakai saat latihan. |
 | Datanya dari mana? | Saat ini data simulasi dengan label yang sama (Sepi/Sedang/Ramai). Aplikasi sudah punya perekam data berlabel yang bisa diekspor ke CSV, jadi tinggal merekam data asli lalu melatih ulang. |
 | Kenapa tidak cukup if-else? | Sudah dibandingkan: if-else 75%, model 87%. Model belajar kombinasi fitur (dB rata-rata, puncak, variasi, gerakan) yang sulit ditulis manual. |
 | Kenapa regresi logistik, bukan deep learning? | Datanya kecil, modelnya harus ringan di HP dan bisa dijelaskan. Bobot modelnya dipakai untuk menampilkan alasan, misalnya "suara tenang, rata-rata 37 dB". Pohon keputusan juga dicoba dan hasilnya 84%. |
 | Kenapa Random Forest untuk prediksi? | Bisa menangkap pola tidak linear, seperti Jumat siang dan akhir pekan, yang tidak bisa ditangkap rata-rata per jam. |
+| Kenapa model dijalankan di HP, bukan di server? | Lebih cepat, tetap jalan tanpa internet, dan data sensor mentah tidak perlu dikirim ke mana pun. |
 | Bagaimana privasi mikrofon? | Hanya angka desibel. Audio tidak direkam, tidak disimpan, tidak dikirim. Tidak ada akun dan nama. Izin diminta hanya saat fitur dipakai. |
 | Bagaimana kalau belum ada pengguna di sebuah tempat? | Model prediksi per jam tetap bisa memperkirakan dari pola jam, hari, dan jenis tempat. |
 | Bagaimana kalau ada yang mengirim data palsu? | Filter anomali menolak data janggal, termasuk yang jauh berbeda dari sampel lain di tempat yang sama. Ke depan bisa ditambah batas per perangkat. |
 | Apa bedanya dengan Google Maps? | Google memakai rata-rata historis untuk tempat besar. Kami memakai data saat ini dari pengguna di lokasi, untuk fasilitas kampus yang kecil. |
 | Gemini mengarang jawaban? | Tidak. Gemini hanya menerima data dari model kami dan diberi instruksi untuk menjawab hanya dari data itu. Kalau gagal atau offline, otomatis beralih ke aturan. |
+| Desain UI-nya pakai apa? | Jetpack Compose dengan Material 3. Warna, huruf, dan bentuk diatur dari satu tema, jadi mode gelap dan konsistensi warna didapat otomatis. |
 | Materi kuliah apa yang dipakai? | Jetpack Compose, Navigation, ViewModel + StateFlow, sensor (GPS, accelerometer, mikrofon, proximity), izin runtime, peta OSM, koneksi jaringan, dark mode. |
 
 **Kalau tidak tahu jawabannya:** *"Pertanyaan bagus, itu belum kami uji. Dugaan saya …, dan itu masuk rencana pengembangan."* Jujur lebih baik daripada mengarang.
@@ -257,12 +216,11 @@ Sebut empat langkah di slide sekilas, lalu pindah ke HP. Urutan demo dan kalimat
 
 ## Checklist sebelum maju
 
-- [ ] Nama anggota dan NRP di slide 1 sudah diisi (ganti `[isi nama]` dan `[isi NRP]`).
-- [ ] APK terbaru (dengan sensor proximity) sudah terpasang di HP demo.
+- [ ] APK terbaru sudah terpasang di HP demo.
 - [ ] HP terisi penuh, mode Jangan Ganggu aktif, kecerahan maksimal.
 - [ ] Izin lokasi dan mikrofon sudah diberikan (supaya tidak muncul dialog saat demo).
 - [ ] Sudah dicoba sekali: menutup sensor proximity mengubah kartu jadi "Tertutup".
 - [ ] Asisten sudah dibuka sekali dan menjawab via Gemini (koneksi siap).
-- [ ] Mode terang aktif di awal (dark mode ditunjukkan lewat slide 13).
-- [ ] Video cadangan sudah ada di laptop dan bisa langsung diputar (rekam ulang jika belum menampilkan proximity).
+- [ ] Mode terang aktif di awal (mode gelap ditunjukkan lewat slide 5).
+- [ ] Video cadangan sudah ada di laptop dan bisa langsung diputar.
 - [ ] Gladi minimal satu kali dengan stopwatch.
